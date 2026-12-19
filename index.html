@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="images/hero-poster.webp" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-poster.webp">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LegalService", "name": "O’Reilly Law Associates", "legalName": "O’Reilly Law Associates PC", "url": "https://oreillylawassociates.com/", "image": "https://oreillylawassociates.com/images/share.jpg", "telephone": "+1-562-433-7363", "foundingDate": "2006", "slogan": "Stand up for your rights!", "address": {"@type": "PostalAddress", "streetAddress": "1 World Trade Center, Suite 800", "addressLocality": "Long Beach", "addressRegion": "CA", "postalCode": "90802", "addressCountry": "US"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "09:00", "closes": "17:00"}, "founder": {"@type": "Person", "name": "Edward J. O’Reilly", "jobTitle": "Lead Principal Attorney"}, "areaServed": ["Long Beach", "Los Angeles County", "Orange County", "California"], "knowsLanguage": ["en", "es"], "knowsAbout": ["Personal injury and accidents", "Maritime law", "Admiralty law", "Transportation law", "Trucking", "Warehousing", "Customs and import-export", "Labor law", "Employment law", "Real estate law", "Boundary disputes", "Partition actions", "Business law", "Cyber law", "Civil litigation", "Criminal law", "Family law", "Trusts and estates"], "sameAs": ["https://www.facebook.com/lawofficeofedwardjoreilly/", "https://www.yelp.com/biz/law-office-of-edward-j-o-reilly-long-beach"]}</script>
 
 <!-- Fonts -->
@@ -35,6 +35,7 @@
 <!-- GSAP + ScrollTrigger + Lenis (deferred: they no longer hold up the first paint) -->
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="module">if (window.ScrollTrigger) ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,resize', ignoreMobileResize: true });</script>
 <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 
 <style>
@@ -254,6 +255,21 @@
   .soc-x svg { width: 44%; height: 44%; }
   .soc-sm { gap: 9px; }
   .soc-sm .soc { width: 30px; height: 30px; box-shadow: 0 0 0 1.5px rgba(247,248,250,.18); }
+  /* Background music: floating play/mute pill + YouTube mini player.
+     YouTube requires the player to stay visible while it plays, so it opens above the pill. */
+  #bgmWrap { position: fixed; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 65; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  @media (min-width: 768px) { #bgmWrap { right: 24px; bottom: 24px; } }
+  #bgmWrap.menu-open { display: none; }
+  #bgmFrameBox { width: 220px; height: 0; opacity: 0; pointer-events: none; overflow: hidden; border: 1px solid rgba(179,27,44,.6); background: #0B1D3A; box-shadow: 0 25px 50px -12px rgba(0,0,0,.55); transition: height .3s ease, opacity .3s ease; }
+  #bgmWrap.is-open #bgmFrameBox, #bgmWrap.is-playing #bgmFrameBox { height: 200px; opacity: 1; pointer-events: auto; }
+  #bgmFrameBox iframe { display: block; width: 220px; height: 200px; border: 0; }
+  .bgm-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(179,27,44,.7); background: rgba(11,29,58,.95); color: #F7F8FA; font: 600 12.5px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .04em; box-shadow: 0 10px 20px -6px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); cursor: pointer; transition: border-color .2s, background-color .2s; }
+  .bgm-btn:hover, .bgm-btn:focus-visible { border-color: #E9737C; background: #B31B2C; }
+  .bgm-btn:focus-visible { outline: 2px solid #E9737C; outline-offset: 2px; }
+  .bgm-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #E9737C; }
+  .bgm-btn[aria-pressed="true"] .bgm-dot { background: #4ADE80; animation: bgmPulse 2s cubic-bezier(.4,0,.6,1) infinite; }
+  @keyframes bgmPulse { 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) { .bgm-btn[aria-pressed="true"] .bgm-dot { animation: none; } #bgmFrameBox { transition: none; } }
   .fb-row[hidden] { display: none; }
   .fb-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; transition: color .25s; }
   .fb-link:hover { color: #E9737C; }
@@ -504,7 +520,2753 @@
     #knotStage { display: none !important; }
   }
 </style>
-<link rel="stylesheet" href="css/site.css">
+<!-- Site stylesheet, inlined so the first paint needs no extra download (css/site.css keeps the readable copy) -->
+<style>
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+/*
+! tailwindcss v3.4.16 | MIT License | https://tailwindcss.com
+*/
+
+/*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  /* 1 */
+  border-width: 0;
+  /* 2 */
+  border-style: solid;
+  /* 2 */
+  border-color: #e5e7eb;
+  /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5;
+  /* 1 */
+  -webkit-text-size-adjust: 100%;
+  /* 2 */
+  -moz-tab-size: 4;
+  /* 3 */
+  -o-tab-size: 4;
+     tab-size: 4;
+  /* 3 */
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* 4 */
+  font-feature-settings: normal;
+  /* 5 */
+  font-variation-settings: normal;
+  /* 6 */
+  -webkit-tap-highlight-color: transparent;
+  /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0;
+  /* 1 */
+  line-height: inherit;
+  /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0;
+  /* 1 */
+  color: inherit;
+  /* 2 */
+  border-top-width: 1px;
+  /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* 1 */
+  font-feature-settings: normal;
+  /* 2 */
+  font-variation-settings: normal;
+  /* 3 */
+  font-size: 1em;
+  /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0;
+  /* 1 */
+  border-color: inherit;
+  /* 2 */
+  border-collapse: collapse;
+  /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  /* 1 */
+  font-feature-settings: inherit;
+  /* 1 */
+  font-variation-settings: inherit;
+  /* 1 */
+  font-size: 100%;
+  /* 1 */
+  font-weight: inherit;
+  /* 1 */
+  line-height: inherit;
+  /* 1 */
+  letter-spacing: inherit;
+  /* 1 */
+  color: inherit;
+  /* 1 */
+  margin: 0;
+  /* 2 */
+  padding: 0;
+  /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button;
+  /* 1 */
+  background-color: transparent;
+  /* 2 */
+  background-image: none;
+  /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield;
+  /* 1 */
+  outline-offset: -2px;
+  /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  /* 1 */
+  font: inherit;
+  /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::-moz-placeholder, textarea::-moz-placeholder {
+  opacity: 1;
+  /* 1 */
+  color: #9ca3af;
+  /* 2 */
+}
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1;
+  /* 1 */
+  color: #9ca3af;
+  /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  /* 1 */
+  vertical-align: middle;
+  /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+
+.container {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1536px;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.\!visible {
+  visibility: visible !important;
+}
+
+.visible {
+  visibility: visible;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.relative {
+  position: relative;
+}
+
+.inset-0 {
+  inset: 0px;
+}
+
+.inset-x-0 {
+  left: 0px;
+  right: 0px;
+}
+
+.-left-\[46px\] {
+  left: -46px;
+}
+
+.-top-px {
+  top: -1px;
+}
+
+.bottom-0 {
+  bottom: 0px;
+}
+
+.bottom-2 {
+  bottom: 0.5rem;
+}
+
+.bottom-7 {
+  bottom: 1.75rem;
+}
+
+.bottom-\[7vh\] {
+  bottom: 7vh;
+}
+
+.left-0 {
+  left: 0px;
+}
+
+.left-1\/2 {
+  left: 50%;
+}
+
+.left-\[18px\] {
+  left: 18px;
+}
+
+.left-\[19px\] {
+  left: 19px;
+}
+
+.right-\[-18vw\] {
+  right: -18vw;
+}
+
+.top-0 {
+  top: 0px;
+}
+
+.top-1\.5 {
+  top: 0.375rem;
+}
+
+.top-1\/2 {
+  top: 50%;
+}
+
+.top-2 {
+  top: 0.5rem;
+}
+
+.top-\[-9\%\] {
+  top: -9%;
+}
+
+.isolate {
+  isolation: isolate;
+}
+
+.z-0 {
+  z-index: 0;
+}
+
+.z-10 {
+  z-index: 10;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+.z-\[100\] {
+  z-index: 100;
+}
+
+.z-\[1\] {
+  z-index: 1;
+}
+
+.z-\[3\] {
+  z-index: 3;
+}
+
+.z-\[60\] {
+  z-index: 60;
+}
+
+.col-span-2 {
+  grid-column: span 2 / span 2;
+}
+
+.m-3 {
+  margin: 0.75rem;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+
+.mb-5 {
+  margin-bottom: 1.25rem;
+}
+
+.ml-auto {
+  margin-left: auto;
+}
+
+.mt-0\.5 {
+  margin-top: 0.125rem;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+.mt-1\.5 {
+  margin-top: 0.375rem;
+}
+
+.mt-10 {
+  margin-top: 2.5rem;
+}
+
+.mt-12 {
+  margin-top: 3rem;
+}
+
+.mt-14 {
+  margin-top: 3.5rem;
+}
+
+.mt-16 {
+  margin-top: 4rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-20 {
+  margin-top: 5rem;
+}
+
+.mt-24 {
+  margin-top: 6rem;
+}
+
+.mt-3 {
+  margin-top: 0.75rem;
+}
+
+.mt-3\.5 {
+  margin-top: 0.875rem;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.mt-5 {
+  margin-top: 1.25rem;
+}
+
+.mt-6 {
+  margin-top: 1.5rem;
+}
+
+.mt-7 {
+  margin-top: 1.75rem;
+}
+
+.mt-8 {
+  margin-top: 2rem;
+}
+
+.mt-9 {
+  margin-top: 2.25rem;
+}
+
+.mt-auto {
+  margin-top: auto;
+}
+
+.block {
+  display: block;
+}
+
+.flex {
+  display: flex;
+}
+
+.inline-flex {
+  display: inline-flex;
+}
+
+.table {
+  display: table;
+}
+
+.grid {
+  display: grid;
+}
+
+.contents {
+  display: contents;
+}
+
+.hidden {
+  display: none;
+}
+
+.aspect-\[4\/3\] {
+  aspect-ratio: 4/3;
+}
+
+.aspect-\[4\/5\] {
+  aspect-ratio: 4/5;
+}
+
+.h-1\.5 {
+  height: 0.375rem;
+}
+
+.h-10 {
+  height: 2.5rem;
+}
+
+.h-11 {
+  height: 2.75rem;
+}
+
+.h-12 {
+  height: 3rem;
+}
+
+.h-4 {
+  height: 1rem;
+}
+
+.h-40 {
+  height: 10rem;
+}
+
+.h-5 {
+  height: 1.25rem;
+}
+
+.h-6 {
+  height: 1.5rem;
+}
+
+.h-\[118\%\] {
+  height: 118%;
+}
+
+.h-\[124\%\] {
+  height: 124%;
+}
+
+.h-\[15px\] {
+  height: 15px;
+}
+
+.h-\[17px\] {
+  height: 17px;
+}
+
+.h-\[18px\] {
+  height: 18px;
+}
+
+.h-\[22px\] {
+  height: 22px;
+}
+
+.h-\[2px\] {
+  height: 2px;
+}
+
+.h-\[3px\] {
+  height: 3px;
+}
+
+.h-\[48px\] {
+  height: 48px;
+}
+
+.h-\[52px\] {
+  height: 52px;
+}
+
+.h-\[720px\] {
+  height: 720px;
+}
+
+.h-\[78vh\] {
+  height: 78vh;
+}
+
+.h-\[min\(118vw\2c 1040px\)\] {
+  height: min(118vw,1040px);
+}
+
+.h-full {
+  height: 100%;
+}
+
+.h-px {
+  height: 1px;
+}
+
+.min-h-\[1\.5em\] {
+  min-height: 1.5em;
+}
+
+.min-h-\[100svh\] {
+  min-height: 100svh;
+}
+
+.min-h-\[40px\] {
+  min-height: 40px;
+}
+
+.min-h-\[44px\] {
+  min-height: 44px;
+}
+
+.min-h-\[46px\] {
+  min-height: 46px;
+}
+
+.min-h-\[520px\] {
+  min-height: 520px;
+}
+
+.min-h-\[64px\] {
+  min-height: 64px;
+}
+
+.w-1\.5 {
+  width: 0.375rem;
+}
+
+.w-11 {
+  width: 2.75rem;
+}
+
+.w-12 {
+  width: 3rem;
+}
+
+.w-24 {
+  width: 6rem;
+}
+
+.w-4 {
+  width: 1rem;
+}
+
+.w-5 {
+  width: 1.25rem;
+}
+
+.w-6 {
+  width: 1.5rem;
+}
+
+.w-\[15px\] {
+  width: 15px;
+}
+
+.w-\[17px\] {
+  width: 17px;
+}
+
+.w-\[18px\] {
+  width: 18px;
+}
+
+.w-\[22px\] {
+  width: 22px;
+}
+
+.w-\[3px\] {
+  width: 3px;
+}
+
+.w-\[48px\] {
+  width: 48px;
+}
+
+.w-\[52px\] {
+  width: 52px;
+}
+
+.w-\[min\(118vw\2c 1040px\)\] {
+  width: min(118vw,1040px);
+}
+
+.w-full {
+  width: 100%;
+}
+
+.w-max {
+  width: -moz-max-content;
+  width: max-content;
+}
+
+.w-px {
+  width: 1px;
+}
+
+.min-w-0 {
+  min-width: 0px;
+}
+
+.max-w-\[300px\] {
+  max-width: 300px;
+}
+
+.max-w-\[420px\] {
+  max-width: 420px;
+}
+
+.max-w-\[460px\] {
+  max-width: 460px;
+}
+
+.max-w-\[480px\] {
+  max-width: 480px;
+}
+
+.max-w-\[500px\] {
+  max-width: 500px;
+}
+
+.max-w-\[540px\] {
+  max-width: 540px;
+}
+
+.max-w-\[560px\] {
+  max-width: 560px;
+}
+
+.max-w-\[640px\] {
+  max-width: 640px;
+}
+
+.max-w-\[820px\] {
+  max-width: 820px;
+}
+
+.max-w-\[860px\] {
+  max-width: 860px;
+}
+
+.max-w-\[880px\] {
+  max-width: 880px;
+}
+
+.max-w-\[940px\] {
+  max-width: 940px;
+}
+
+.flex-none {
+  flex: none;
+}
+
+.origin-left {
+  transform-origin: left;
+}
+
+.origin-top {
+  transform-origin: top;
+}
+
+.-translate-x-1\/2 {
+  --tw-translate-x: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-y-1\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.rotate-45 {
+  --tw-rotate: 45deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.scale-x-0 {
+  --tw-scale-x: 0;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.resize {
+  resize: both;
+}
+
+.snap-x {
+  scroll-snap-type: x var(--tw-scroll-snap-strictness);
+}
+
+.snap-mandatory {
+  --tw-scroll-snap-strictness: mandatory;
+}
+
+.columns-2 {
+  -moz-columns: 2;
+       columns: 2;
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.place-items-center {
+  place-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-0\.5 {
+  gap: 0.125rem;
+}
+
+.gap-1 {
+  gap: 0.25rem;
+}
+
+.gap-1\.5 {
+  gap: 0.375rem;
+}
+
+.gap-10 {
+  gap: 2.5rem;
+}
+
+.gap-12 {
+  gap: 3rem;
+}
+
+.gap-14 {
+  gap: 3.5rem;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-2\.5 {
+  gap: 0.625rem;
+}
+
+.gap-3 {
+  gap: 0.75rem;
+}
+
+.gap-3\.5 {
+  gap: 0.875rem;
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+
+.gap-5 {
+  gap: 1.25rem;
+}
+
+.gap-6 {
+  gap: 1.5rem;
+}
+
+.gap-8 {
+  gap: 2rem;
+}
+
+.gap-x-5 {
+  -moz-column-gap: 1.25rem;
+       column-gap: 1.25rem;
+}
+
+.gap-x-6 {
+  -moz-column-gap: 1.5rem;
+       column-gap: 1.5rem;
+}
+
+.gap-x-8 {
+  -moz-column-gap: 2rem;
+       column-gap: 2rem;
+}
+
+.gap-y-1 {
+  row-gap: 0.25rem;
+}
+
+.gap-y-2 {
+  row-gap: 0.5rem;
+}
+
+.gap-y-3 {
+  row-gap: 0.75rem;
+}
+
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.625rem * var(--tw-space-y-reverse));
+}
+
+.space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.75rem * var(--tw-space-y-reverse));
+}
+
+.space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+}
+
+.space-y-5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.25rem * var(--tw-space-y-reverse));
+}
+
+.space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.5rem * var(--tw-space-y-reverse));
+}
+
+.self-start {
+  align-self: flex-start;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-clip {
+  overflow: clip;
+}
+
+.overflow-x-auto {
+  overflow-x: auto;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+.border {
+  border-width: 1px;
+}
+
+.border-2 {
+  border-width: 2px;
+}
+
+.border-y {
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+}
+
+.border-b {
+  border-bottom-width: 1px;
+}
+
+.border-l-\[3px\] {
+  border-left-width: 3px;
+}
+
+.border-t {
+  border-top-width: 1px;
+}
+
+.border-t-\[3px\] {
+  border-top-width: 3px;
+}
+
+.border-brass {
+  --tw-border-opacity: 1;
+  border-color: rgb(179 27 44 / var(--tw-border-opacity, 1));
+}
+
+.border-brass-ink {
+  --tw-border-opacity: 1;
+  border-color: rgb(155 28 40 / var(--tw-border-opacity, 1));
+}
+
+.border-brass\/25 {
+  border-color: rgb(179 27 44 / 0.25);
+}
+
+.border-brass\/35 {
+  border-color: rgb(179 27 44 / 0.35);
+}
+
+.border-brass\/40 {
+  border-color: rgb(179 27 44 / 0.4);
+}
+
+.border-brass\/45 {
+  border-color: rgb(179 27 44 / 0.45);
+}
+
+.border-brass\/50 {
+  border-color: rgb(179 27 44 / 0.5);
+}
+
+.border-brass\/60 {
+  border-color: rgb(179 27 44 / 0.6);
+}
+
+.border-parch\/10 {
+  border-color: rgb(247 248 250 / 0.1);
+}
+
+.border-parch\/15 {
+  border-color: rgb(247 248 250 / 0.15);
+}
+
+.border-parch\/25 {
+  border-color: rgb(247 248 250 / 0.25);
+}
+
+.border-parch\/35 {
+  border-color: rgb(247 248 250 / 0.35);
+}
+
+.border-rule {
+  border-color: rgba(11,29,58,0.15);
+}
+
+.bg-\[\#0A1128\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(10 17 40 / var(--tw-bg-opacity, 1));
+}
+
+.bg-\[\#0A1128\]\/40 {
+  background-color: rgb(10 17 40 / 0.4);
+}
+
+.bg-brass {
+  --tw-bg-opacity: 1;
+  background-color: rgb(179 27 44 / var(--tw-bg-opacity, 1));
+}
+
+.bg-brass-lt {
+  --tw-bg-opacity: 1;
+  background-color: rgb(233 115 124 / var(--tw-bg-opacity, 1));
+}
+
+.bg-brass\/10 {
+  background-color: rgb(179 27 44 / 0.1);
+}
+
+.bg-brass\/40 {
+  background-color: rgb(179 27 44 / 0.4);
+}
+
+.bg-brass\/60 {
+  background-color: rgb(179 27 44 / 0.6);
+}
+
+.bg-brass\/70 {
+  background-color: rgb(179 27 44 / 0.7);
+}
+
+.bg-charcoal {
+  --tw-bg-opacity: 1;
+  background-color: rgb(10 21 48 / var(--tw-bg-opacity, 1));
+}
+
+.bg-navy {
+  --tw-bg-opacity: 1;
+  background-color: rgb(11 29 58 / var(--tw-bg-opacity, 1));
+}
+
+.bg-paper {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+
+.bg-parch {
+  --tw-bg-opacity: 1;
+  background-color: rgb(247 248 250 / var(--tw-bg-opacity, 1));
+}
+
+.bg-parch\/20 {
+  background-color: rgb(247 248 250 / 0.2);
+}
+
+.bg-parch\/\[\.05\] {
+  background-color: rgb(247 248 250 / .05);
+}
+
+.bg-parch\/\[\.06\] {
+  background-color: rgb(247 248 250 / .06);
+}
+
+.bg-rule {
+  background-color: rgba(11,29,58,0.15);
+}
+
+.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+
+.bg-gradient-to-b {
+  background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
+}
+
+.bg-gradient-to-t {
+  background-image: linear-gradient(to top, var(--tw-gradient-stops));
+}
+
+.from-\[\#0A1128\] {
+  --tw-gradient-from: #0A1128 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(10 17 40 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.from-navy {
+  --tw-gradient-from: #0B1D3A var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(11 29 58 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.from-navy\/45 {
+  --tw-gradient-from: rgb(11 29 58 / 0.45) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(11 29 58 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.via-navy\/35 {
+  --tw-gradient-to: rgb(11 29 58 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(11 29 58 / 0.35) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+
+.via-navy\/80 {
+  --tw-gradient-to: rgb(11 29 58 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(11 29 58 / 0.8) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+
+.to-navy {
+  --tw-gradient-to: #0B1D3A var(--tw-gradient-to-position);
+}
+
+.to-navy\/5 {
+  --tw-gradient-to: rgb(11 29 58 / 0.05) var(--tw-gradient-to-position);
+}
+
+.to-transparent {
+  --tw-gradient-to: transparent var(--tw-gradient-to-position);
+}
+
+.object-contain {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.object-cover {
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.p-3 {
+  padding: 0.75rem;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.p-7 {
+  padding: 1.75rem;
+}
+
+.p-\[3px\] {
+  padding: 3px;
+}
+
+.px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.px-2\.5 {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}
+
+.px-3\.5 {
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.px-5 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.py-10 {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+
+.py-24 {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.py-28 {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.py-\[3px\] {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+.pb-14 {
+  padding-bottom: 3.5rem;
+}
+
+.pb-16 {
+  padding-bottom: 4rem;
+}
+
+.pb-2 {
+  padding-bottom: 0.5rem;
+}
+
+.pb-20 {
+  padding-bottom: 5rem;
+}
+
+.pb-28 {
+  padding-bottom: 7rem;
+}
+
+.pb-36 {
+  padding-bottom: 9rem;
+}
+
+.pb-4 {
+  padding-bottom: 1rem;
+}
+
+.pb-5 {
+  padding-bottom: 1.25rem;
+}
+
+.pb-\[64px\] {
+  padding-bottom: 64px;
+}
+
+.pl-14 {
+  padding-left: 3.5rem;
+}
+
+.pl-4 {
+  padding-left: 1rem;
+}
+
+.pl-6 {
+  padding-left: 1.5rem;
+}
+
+.pr-5 {
+  padding-right: 1.25rem;
+}
+
+.pt-1 {
+  padding-top: 0.25rem;
+}
+
+.pt-1\.5 {
+  padding-top: 0.375rem;
+}
+
+.pt-10 {
+  padding-top: 2.5rem;
+}
+
+.pt-2 {
+  padding-top: 0.5rem;
+}
+
+.pt-28 {
+  padding-top: 7rem;
+}
+
+.pt-3 {
+  padding-top: 0.75rem;
+}
+
+.pt-5 {
+  padding-top: 1.25rem;
+}
+
+.pt-6 {
+  padding-top: 1.5rem;
+}
+
+.pt-8 {
+  padding-top: 2rem;
+}
+
+.pt-\[152px\] {
+  padding-top: 152px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-sans {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.font-serif {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.text-\[1\.1rem\] {
+  font-size: 1.1rem;
+}
+
+.text-\[1\.3rem\] {
+  font-size: 1.3rem;
+}
+
+.text-\[1\.45rem\] {
+  font-size: 1.45rem;
+}
+
+.text-\[1\.55rem\] {
+  font-size: 1.55rem;
+}
+
+.text-\[1\.5rem\] {
+  font-size: 1.5rem;
+}
+
+.text-\[1\.6rem\] {
+  font-size: 1.6rem;
+}
+
+.text-\[1\.7rem\] {
+  font-size: 1.7rem;
+}
+
+.text-\[1\.85rem\] {
+  font-size: 1.85rem;
+}
+
+.text-\[1\.9rem\] {
+  font-size: 1.9rem;
+}
+
+.text-\[10\.5px\] {
+  font-size: 10.5px;
+}
+
+.text-\[10px\] {
+  font-size: 10px;
+}
+
+.text-\[11\.5px\] {
+  font-size: 11.5px;
+}
+
+.text-\[11px\] {
+  font-size: 11px;
+}
+
+.text-\[12\.5px\] {
+  font-size: 12.5px;
+}
+
+.text-\[12px\] {
+  font-size: 12px;
+}
+
+.text-\[13\.5px\] {
+  font-size: 13.5px;
+}
+
+.text-\[13px\] {
+  font-size: 13px;
+}
+
+.text-\[14\.5px\] {
+  font-size: 14.5px;
+}
+
+.text-\[14px\] {
+  font-size: 14px;
+}
+
+.text-\[15px\] {
+  font-size: 15px;
+}
+
+.text-\[16\.5px\] {
+  font-size: 16.5px;
+}
+
+.text-\[16px\] {
+  font-size: 16px;
+}
+
+.text-\[17px\] {
+  font-size: 17px;
+}
+
+.text-\[2\.2rem\] {
+  font-size: 2.2rem;
+}
+
+.text-\[2\.3rem\] {
+  font-size: 2.3rem;
+}
+
+.text-\[2\.4rem\] {
+  font-size: 2.4rem;
+}
+
+.text-\[25px\] {
+  font-size: 25px;
+}
+
+.text-\[2rem\] {
+  font-size: 2rem;
+}
+
+.text-\[clamp\(1\.02rem\2c 1\.25vw\2c 1\.17rem\)\] {
+  font-size: clamp(1.02rem,1.25vw,1.17rem);
+}
+
+.text-\[clamp\(1\.2rem\2c 1\.55vw\2c 1\.45rem\)\] {
+  font-size: clamp(1.2rem,1.55vw,1.45rem);
+}
+
+.text-\[clamp\(1\.35rem\2c 1\.9vw\2c 1\.65rem\)\] {
+  font-size: clamp(1.35rem,1.9vw,1.65rem);
+}
+
+.text-\[clamp\(1\.45rem\2c 2\.3vw\2c 2rem\)\] {
+  font-size: clamp(1.45rem,2.3vw,2rem);
+}
+
+.text-\[clamp\(1\.45rem\2c 2vw\2c 1\.8rem\)\] {
+  font-size: clamp(1.45rem,2vw,1.8rem);
+}
+
+.text-\[clamp\(1\.55rem\2c 3\.2vw\2c 2\.5rem\)\] {
+  font-size: clamp(1.55rem,3.2vw,2.5rem);
+}
+
+.text-\[clamp\(1\.6rem\2c 2\.1vw\2c 2rem\)\] {
+  font-size: clamp(1.6rem,2.1vw,2rem);
+}
+
+.text-\[clamp\(1\.6rem\2c 2\.4vw\2c 2\.1rem\)\] {
+  font-size: clamp(1.6rem,2.4vw,2.1rem);
+}
+
+.text-\[clamp\(1\.6rem\2c 2vw\2c 1\.9rem\)\] {
+  font-size: clamp(1.6rem,2vw,1.9rem);
+}
+
+.text-\[clamp\(1\.9rem\2c 2\.8vw\2c 2\.7rem\)\] {
+  font-size: clamp(1.9rem,2.8vw,2.7rem);
+}
+
+.text-\[clamp\(2\.1rem\2c 3\.6vw\2c 3\.4rem\)\] {
+  font-size: clamp(2.1rem,3.6vw,3.4rem);
+}
+
+.text-\[clamp\(2\.1rem\2c 4\.4vw\2c 3\.7rem\)\] {
+  font-size: clamp(2.1rem,4.4vw,3.7rem);
+}
+
+.text-\[clamp\(2\.3rem\2c 4vw\2c 3\.6rem\)\] {
+  font-size: clamp(2.3rem,4vw,3.6rem);
+}
+
+.text-\[clamp\(2\.3rem\2c 4vw\2c 3\.8rem\)\] {
+  font-size: clamp(2.3rem,4vw,3.8rem);
+}
+
+.text-\[clamp\(2\.4rem\2c 4\.2vw\2c 4\.2rem\)\] {
+  font-size: clamp(2.4rem,4.2vw,4.2rem);
+}
+
+.text-\[clamp\(2\.4rem\2c 4\.4vw\2c 4rem\)\] {
+  font-size: clamp(2.4rem,4.4vw,4rem);
+}
+
+.text-\[clamp\(2\.5rem\2c 5vw\2c 4\.6rem\)\] {
+  font-size: clamp(2.5rem,5vw,4.6rem);
+}
+
+.text-\[clamp\(2\.6rem\2c 5vw\2c 4\.6rem\)\] {
+  font-size: clamp(2.6rem,5vw,4.6rem);
+}
+
+.text-\[clamp\(2rem\2c 2\.8vw\2c 2\.5rem\)\] {
+  font-size: clamp(2rem,2.8vw,2.5rem);
+}
+
+.text-\[clamp\(2rem\2c 3\.4vw\2c 3rem\)\] {
+  font-size: clamp(2rem,3.4vw,3rem);
+}
+
+.text-\[clamp\(3rem\2c 5\.2vw\2c 5rem\)\] {
+  font-size: clamp(3rem,5.2vw,5rem);
+}
+
+.text-\[clamp\(3rem\2c 8vw\2c 7\.5rem\)\] {
+  font-size: clamp(3rem,8vw,7.5rem);
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.leading-\[\.92\] {
+  line-height: .92;
+}
+
+.leading-\[\.93\] {
+  line-height: .93;
+}
+
+.leading-\[1\.02\] {
+  line-height: 1.02;
+}
+
+.leading-\[1\.03\] {
+  line-height: 1.03;
+}
+
+.leading-\[1\.05\] {
+  line-height: 1.05;
+}
+
+.leading-\[1\.06\] {
+  line-height: 1.06;
+}
+
+.leading-\[1\.08\] {
+  line-height: 1.08;
+}
+
+.leading-\[1\.0\] {
+  line-height: 1.0;
+}
+
+.leading-\[1\.1\] {
+  line-height: 1.1;
+}
+
+.leading-\[1\.22\] {
+  line-height: 1.22;
+}
+
+.leading-\[1\.28\] {
+  line-height: 1.28;
+}
+
+.leading-\[1\.35\] {
+  line-height: 1.35;
+}
+
+.leading-\[1\.3\] {
+  line-height: 1.3;
+}
+
+.leading-\[1\.75\] {
+  line-height: 1.75;
+}
+
+.leading-\[1\.7\] {
+  line-height: 1.7;
+}
+
+.leading-\[1\.8\] {
+  line-height: 1.8;
+}
+
+.leading-none {
+  line-height: 1;
+}
+
+.leading-relaxed {
+  line-height: 1.625;
+}
+
+.leading-snug {
+  line-height: 1.375;
+}
+
+.leading-tight {
+  line-height: 1.25;
+}
+
+.tracking-\[-\.015em\] {
+  letter-spacing: -.015em;
+}
+
+.tracking-\[\.01em\] {
+  letter-spacing: .01em;
+}
+
+.tracking-\[\.02em\] {
+  letter-spacing: .02em;
+}
+
+.tracking-\[\.03em\] {
+  letter-spacing: .03em;
+}
+
+.tracking-\[\.04em\] {
+  letter-spacing: .04em;
+}
+
+.tracking-\[\.06em\] {
+  letter-spacing: .06em;
+}
+
+.tracking-\[\.12em\] {
+  letter-spacing: .12em;
+}
+
+.tracking-\[\.14em\] {
+  letter-spacing: .14em;
+}
+
+.tracking-\[\.16em\] {
+  letter-spacing: .16em;
+}
+
+.tracking-\[\.1em\] {
+  letter-spacing: .1em;
+}
+
+.tracking-\[\.22em\] {
+  letter-spacing: .22em;
+}
+
+.text-\[\#4285F4\] {
+  --tw-text-opacity: 1;
+  color: rgb(66 133 244 / var(--tw-text-opacity, 1));
+}
+
+.text-\[\#E0A526\] {
+  --tw-text-opacity: 1;
+  color: rgb(224 165 38 / var(--tw-text-opacity, 1));
+}
+
+.text-brass {
+  --tw-text-opacity: 1;
+  color: rgb(179 27 44 / var(--tw-text-opacity, 1));
+}
+
+.text-brass-ink {
+  --tw-text-opacity: 1;
+  color: rgb(155 28 40 / var(--tw-text-opacity, 1));
+}
+
+.text-brass-lt {
+  --tw-text-opacity: 1;
+  color: rgb(233 115 124 / var(--tw-text-opacity, 1));
+}
+
+.text-ink {
+  --tw-text-opacity: 1;
+  color: rgb(11 29 58 / var(--tw-text-opacity, 1));
+}
+
+.text-mute {
+  --tw-text-opacity: 1;
+  color: rgb(71 85 105 / var(--tw-text-opacity, 1));
+}
+
+.text-navy {
+  --tw-text-opacity: 1;
+  color: rgb(11 29 58 / var(--tw-text-opacity, 1));
+}
+
+.text-parch {
+  --tw-text-opacity: 1;
+  color: rgb(247 248 250 / var(--tw-text-opacity, 1));
+}
+
+.text-parch\/60 {
+  color: rgb(247 248 250 / 0.6);
+}
+
+.text-parch\/65 {
+  color: rgb(247 248 250 / 0.65);
+}
+
+.text-parch\/70 {
+  color: rgb(247 248 250 / 0.7);
+}
+
+.text-parch\/75 {
+  color: rgb(247 248 250 / 0.75);
+}
+
+.text-parch\/80 {
+  color: rgb(247 248 250 / 0.8);
+}
+
+.text-parch\/85 {
+  color: rgb(247 248 250 / 0.85);
+}
+
+.text-parch\/90 {
+  color: rgb(247 248 250 / 0.9);
+}
+
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.underline {
+  text-decoration-line: underline;
+}
+
+.underline-offset-4 {
+  text-underline-offset: 4px;
+}
+
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.accent-\[\#0B1D3A\] {
+  accent-color: #0B1D3A;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.opacity-\[\.3\] {
+  opacity: .3;
+}
+
+.shadow-\[0_-12px_30px_-12px_rgba\(0\2c 0\2c 0\2c \.5\)\] {
+  --tw-shadow: 0 -12px 30px -12px rgba(0,0,0,.5);
+  --tw-shadow-colored: 0 -12px 30px -12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-\[0_30px_60px_-40px_rgba\(11\2c 29\2c 58\2c \.45\)\] {
+  --tw-shadow: 0 30px 60px -40px rgba(11,29,58,.45);
+  --tw-shadow-colored: 0 30px 60px -40px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-\[0_6px_18px_-8px_rgba\(0\2c 0\2c 0\2c \.6\)\] {
+  --tw-shadow: 0 6px 18px -8px rgba(0,0,0,.6);
+  --tw-shadow-colored: 0 6px 18px -8px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.outline {
+  outline-style: solid;
+}
+
+.ring {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+.blur {
+  --tw-blur: blur(8px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
+.filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
+.backdrop-blur-sm {
+  --tw-backdrop-blur: blur(4px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+
+.backdrop-filter {
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.ease-in-out {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.will-change-transform {
+  will-change: transform;
+}
+
+.hover\:text-brass-ink:hover {
+  --tw-text-opacity: 1;
+  color: rgb(155 28 40 / var(--tw-text-opacity, 1));
+}
+
+.hover\:text-brass-lt:hover {
+  --tw-text-opacity: 1;
+  color: rgb(233 115 124 / var(--tw-text-opacity, 1));
+}
+
+.hover\:text-parch:hover {
+  --tw-text-opacity: 1;
+  color: rgb(247 248 250 / var(--tw-text-opacity, 1));
+}
+
+.hover\:underline:hover {
+  text-decoration-line: underline;
+}
+
+.focus\:not-sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+.focus\:fixed:focus {
+  position: fixed;
+}
+
+.focus\:left-4:focus {
+  left: 1rem;
+}
+
+.focus\:top-4:focus {
+  top: 1rem;
+}
+
+.focus\:z-\[200\]:focus {
+  z-index: 200;
+}
+
+.focus\:bg-brass:focus {
+  --tw-bg-opacity: 1;
+  background-color: rgb(179 27 44 / var(--tw-bg-opacity, 1));
+}
+
+.focus\:px-4:focus {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.focus\:py-2:focus {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.focus\:text-white:focus {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+@media (min-width: 640px) {
+  .sm\:m-4 {
+    margin: 1rem;
+  }
+
+  .sm\:block {
+    display: block;
+  }
+
+  .sm\:inline-flex {
+    display: inline-flex;
+  }
+
+  .sm\:h-\[62px\] {
+    height: 62px;
+  }
+
+  .sm\:w-\[62px\] {
+    width: 62px;
+  }
+
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sm\:grid-cols-\[230px_minmax\(0\2c 1fr\)\] {
+    grid-template-columns: 230px minmax(0,1fr);
+  }
+
+  .sm\:gap-5 {
+    gap: 1.25rem;
+  }
+
+  .sm\:pl-3 {
+    padding-left: 0.75rem;
+  }
+
+  .sm\:text-\[23px\] {
+    font-size: 23px;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:sticky {
+    position: sticky;
+  }
+
+  .md\:-left-\[54px\] {
+    left: -54px;
+  }
+
+  .md\:right-\[-8vw\] {
+    right: -8vw;
+  }
+
+  .md\:top-\[140px\] {
+    top: 140px;
+  }
+
+  .md\:mt-20 {
+    margin-top: 5rem;
+  }
+
+  .md\:block {
+    display: block;
+  }
+
+  .md\:flex {
+    display: flex;
+  }
+
+  .md\:hidden {
+    display: none;
+  }
+
+  .md\:h-screen {
+    height: 100vh;
+  }
+
+  .md\:snap-none {
+    scroll-snap-type: none;
+  }
+
+  .md\:columns-3 {
+    -moz-columns: 3;
+         columns: 3;
+  }
+
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-\[minmax\(0\2c 1fr\)_auto\] {
+    grid-template-columns: minmax(0,1fr) auto;
+  }
+
+  .md\:grid-cols-\[minmax\(0\2c 1fr\)_minmax\(0\2c 2fr\)\] {
+    grid-template-columns: minmax(0,1fr) minmax(0,2fr);
+  }
+
+  .md\:grid-cols-\[minmax\(0\2c 1fr\)_minmax\(0\2c 360px\)\] {
+    grid-template-columns: minmax(0,1fr) minmax(0,360px);
+  }
+
+  .md\:grid-cols-\[minmax\(0\2c 1fr\)_minmax\(0\2c 380px\)\] {
+    grid-template-columns: minmax(0,1fr) minmax(0,380px);
+  }
+
+  .md\:grid-cols-\[minmax\(0\2c 1fr\)_minmax\(0\2c 400px\)\] {
+    grid-template-columns: minmax(0,1fr) minmax(0,400px);
+  }
+
+  .md\:grid-cols-\[minmax\(0\2c 5fr\)_minmax\(0\2c 6fr\)\] {
+    grid-template-columns: minmax(0,5fr) minmax(0,6fr);
+  }
+
+  .md\:grid-cols-\[minmax\(0\2c 5fr\)_minmax\(0\2c 7fr\)\] {
+    grid-template-columns: minmax(0,5fr) minmax(0,7fr);
+  }
+
+  .md\:flex-col {
+    flex-direction: column;
+  }
+
+  .md\:justify-center {
+    justify-content: center;
+  }
+
+  .md\:gap-16 {
+    gap: 4rem;
+  }
+
+  .md\:gap-20 {
+    gap: 5rem;
+  }
+
+  .md\:overflow-visible {
+    overflow: visible;
+  }
+
+  .md\:p-10 {
+    padding: 2.5rem;
+  }
+
+  .md\:p-7 {
+    padding: 1.75rem;
+  }
+
+  .md\:p-8 {
+    padding: 2rem;
+  }
+
+  .md\:px-\[max\(48px\2c calc\(\(100vw-1184px\)\/2\)\)\] {
+    padding-left: max(48px,calc((100vw - 1184px) / 2));
+    padding-right: max(48px,calc((100vw - 1184px) / 2));
+  }
+
+  .md\:py-0 {
+    padding-top: 0px;
+    padding-bottom: 0px;
+  }
+
+  .md\:py-28 {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+
+  .md\:py-32 {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+
+  .md\:pb-0 {
+    padding-bottom: 0px;
+  }
+
+  .md\:pl-16 {
+    padding-left: 4rem;
+  }
+
+  .md\:pt-16 {
+    padding-top: 4rem;
+  }
+
+  .md\:pt-32 {
+    padding-top: 8rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:sticky {
+    position: sticky;
+  }
+
+  .lg\:right-\[2vw\] {
+    right: 2vw;
+  }
+
+  .lg\:top-0 {
+    top: 0px;
+  }
+
+  .lg\:z-\[2\] {
+    z-index: 2;
+  }
+
+  .lg\:col-span-1 {
+    grid-column: span 1 / span 1;
+  }
+
+  .lg\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .lg\:ml-0 {
+    margin-left: 0px;
+  }
+
+  .lg\:ml-auto {
+    margin-left: auto;
+  }
+
+  .lg\:mr-0 {
+    margin-right: 0px;
+  }
+
+  .lg\:mt-0 {
+    margin-top: 0px;
+  }
+
+  .lg\:block {
+    display: block;
+  }
+
+  .lg\:inline {
+    display: inline;
+  }
+
+  .lg\:flex {
+    display: flex;
+  }
+
+  .lg\:hidden {
+    display: none;
+  }
+
+  .lg\:h-\[330vh\] {
+    height: 330vh;
+  }
+
+  .lg\:h-\[min\(112vh\2c 1040px\)\] {
+    height: min(112vh,1040px);
+  }
+
+  .lg\:h-screen {
+    height: 100vh;
+  }
+
+  .lg\:min-h-0 {
+    min-height: 0px;
+  }
+
+  .lg\:w-\[360px\] {
+    width: 360px;
+  }
+
+  .lg\:w-\[min\(112vh\2c 1040px\)\] {
+    width: min(112vh,1040px);
+  }
+
+  .lg\:flex-1 {
+    flex: 1 1 0%;
+  }
+
+  .lg\:flex-none {
+    flex: none;
+  }
+
+  .lg\:columns-4 {
+    -moz-columns: 4;
+         columns: 4;
+  }
+
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .lg\:grid-cols-\[minmax\(0\2c 1fr\)_auto\] {
+    grid-template-columns: minmax(0,1fr) auto;
+  }
+
+  .lg\:grid-cols-\[minmax\(0\2c 5fr\)_minmax\(0\2c 7fr\)\] {
+    grid-template-columns: minmax(0,5fr) minmax(0,7fr);
+  }
+
+  .lg\:grid-cols-\[minmax\(0\2c 6fr\)_minmax\(0\2c 4fr\)\] {
+    grid-template-columns: minmax(0,6fr) minmax(0,4fr);
+  }
+
+  .lg\:grid-cols-\[minmax\(0\2c 7fr\)_minmax\(0\2c 5fr\)\] {
+    grid-template-columns: minmax(0,7fr) minmax(0,5fr);
+  }
+
+  .lg\:flex-row {
+    flex-direction: row;
+  }
+
+  .lg\:items-center {
+    align-items: center;
+  }
+
+  .lg\:gap-14 {
+    gap: 3.5rem;
+  }
+
+  .lg\:gap-16 {
+    gap: 4rem;
+  }
+
+  .lg\:gap-20 {
+    gap: 5rem;
+  }
+
+  .lg\:border-l {
+    border-left-width: 1px;
+  }
+
+  .lg\:border-t-0 {
+    border-top-width: 0px;
+  }
+
+  .lg\:p-10 {
+    padding: 2.5rem;
+  }
+
+  .lg\:pb-14 {
+    padding-bottom: 3.5rem;
+  }
+
+  .lg\:pl-12 {
+    padding-left: 3rem;
+  }
+
+  .lg\:pt-0 {
+    padding-top: 0px;
+  }
+
+  .lg\:pt-\[200px\] {
+    padding-top: 200px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .xl\:block {
+    display: block;
+  }
+
+  .xl\:text-\[14px\] {
+    font-size: 14px;
+  }
+
+  .xl\:text-\[18px\] {
+    font-size: 18px;
+  }
+
+  .xl\:text-\[27px\] {
+    font-size: 27px;
+  }
+}
+</style>
 </head>
 
 <body class="bg-parch font-sans text-ink text-[16px] leading-relaxed pb-[64px] md:pb-0">
@@ -709,7 +3471,7 @@
 
       <aside class="wel-col wel-side">
         <figure class="headshot wel-b wel-head reveal">
-          <div class="headshot-img"><img decoding="async" src="images/edward-portrait-2026.webp" alt="Edward J. O&rsquo;Reilly at the office, One World Trade Center, Long Beach" loading="lazy" width="1200" height="1500" style="object-position:50% 6%"></div>
+          <div class="headshot-img"><img decoding="async" src="images/edward-portrait-2026.webp" srcset="images/edward-portrait-2026-800.webp 800w, images/edward-portrait-2026.webp 1200w" sizes="(min-width: 1024px) 468px, calc(100vw - 40px)" alt="Edward J. O&rsquo;Reilly at the office, One World Trade Center, Long Beach" loading="lazy" width="1200" height="1500" style="object-position:50% 6%"></div>
           <figcaption class="px-5 py-4 text-center"><b class="block font-serif text-[1.55rem] leading-tight text-navy">Edward J. O&rsquo;Reilly</b><span class="eyebrow mt-1 block text-[10.5px] text-brass-ink">Lead Principal Attorney</span></figcaption>
         </figure>
         <div class="wel-b wel-areas">
@@ -982,7 +3744,7 @@
       <!-- Lead principal -->
       <article class="atty reveal grid sm:grid-cols-[230px_minmax(0,1fr)]">
         <div class="frame relative m-3 border border-brass/50 bg-navy sm:m-4">
-          <div class="relative aspect-[4/5] h-full w-full overflow-hidden"><img decoding="async" src="images/edward-portrait-2026.webp" alt="Edward J. O&rsquo;Reilly" class="block h-full w-full object-cover" style="object-position:50% 20%" loading="lazy" width="1200" height="1500"></div>
+          <div class="relative aspect-[4/5] h-full w-full overflow-hidden"><img decoding="async" src="images/edward-portrait-2026.webp" srcset="images/edward-portrait-2026-800.webp 800w, images/edward-portrait-2026.webp 1200w" sizes="(min-width: 640px) 450px, calc(100vw - 66px)" alt="Edward J. O&rsquo;Reilly" class="block h-full w-full object-cover" style="object-position:50% 20%" loading="lazy" width="1200" height="1500"></div>
         </div>
         <div class="p-7 sm:pl-3">
           <p class="eyebrow text-brass-ink">Lead Principal Attorney</p>
@@ -1434,9 +4196,26 @@
   <a href="#contact" class="flex min-h-[64px] items-center justify-center border-t border-brass bg-navy text-[15px] font-semibold text-parch">Get in Touch</a>
 </nav>
 
+<!-- Background music: play/mute pill + YouTube mini player (opens while the song plays) -->
+<div id="bgmWrap">
+  <div id="bgmFrameBox" aria-label="Music player">
+    <div id="bgmPlayer"></div>
+  </div>
+  <button id="bgmToggle" class="bgm-btn" type="button" aria-pressed="false">
+    <span class="bgm-dot" aria-hidden="true"></span>
+    <span id="bgmLabel">Sound: Tap to Play</span>
+  </button>
+</div>
+
 <script>
 /* Runs once the HTML is parsed and the deferred libraries (GSAP, ScrollTrigger, Lenis) have loaded */
 document.addEventListener('DOMContentLoaded', function () {
+
+/* Work below the fold is queued and run one piece at a time, so the phone never freezes for long.
+   The scroll-animation library re-measures the page only when it has to (see motion). */
+const queue = [];
+const later = fn => queue.push(fn);
+if (window.ScrollTrigger) ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,resize', ignoreMobileResize: true });
 /* ============================================================
    Image assets
    - FLAGS: 33 "Flags of Our Clients" images from the original site
@@ -1602,7 +4381,7 @@ const FACEBOOK_PAGES = [
   { label: 'American Trade and Transport Legal Network', url: 'https://www.facebook.com/308738962647681' }
 ];
 
-(function buildAssets() {
+later(function buildAssets() {
   const mkImg = (id, alt, cls) => {
     const img = new Image();
     img.src = IMG(id); img.alt = alt; img.loading = 'lazy'; img.decoding = 'async';
@@ -1652,7 +4431,7 @@ const FACEBOOK_PAGES = [
   });
   document.addEventListener('click', e => { if (!e.target.closest('#opGrid')) closeAll(null); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(null); });
-})();
+});
 
 /* Social profile icons (header, contact details, footer).
    To add or change a link, edit the url. An empty url hides that icon. */
@@ -1726,7 +4505,7 @@ const COURTS = [
 ];
 const COMMUNITY = [3, 9, 15, 16, 17, 28, 27, 34, 40, 43, 45, 53, 4, 65, 86, 19, 29, 46, 63, 77, 68, 80, 84, 70, 1, 30, 78, 89, 48, 32, 2, 60, 72];
 
-(function buildPhotos() {
+later(function buildPhotos() {
   const lb = document.getElementById('lbStrip');
   LB_STRIP.forEach(n => {
     const d = document.createElement('div'); d.className = 'lb-tile';
@@ -1746,7 +4525,7 @@ const COMMUNITY = [3, 9, 15, 16, 17, 28, 27, 34, 40, 43, 45, 53, 4, 65, 86, 19, 
     f.innerHTML = `<img decoding="async" src="${PHOTO(n)}" alt="From the firm&rsquo;s photo archive" loading="lazy">`;
     cg.appendChild(f);
   });
-})();
+});
 
 /* ============================================================
    Hero: ambient background video
@@ -1810,7 +4589,7 @@ const REVIEWS = [
   ['I&rsquo;m grateful that he was available to help me and guide me throughout my case. He always kept me updated.', 'Jhoselin L.', ''],
   ['Edward and his associates were so helpful every step of the way!', 'Amanda H.', 'May 2024']
 ];
-(function buildReviews() {
+later(function buildReviews() {
   const STARS = '<span class="flex gap-0.5 text-[#E0A526]" aria-label="5 out of 5 stars">' + '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>'.repeat(5) + '</span>';
   const card = ([q, who, when], hidden) => `<figure class="rev-card${q.length > 150 ? ' is-long' : ''}" ${hidden ? 'aria-hidden="true"' : 'role="listitem"'}>${STARS}<blockquote>&ldquo;${q}&rdquo;</blockquote><figcaption><span><b>${who}</b>${when ? ' &middot; ' + when : ''}</span><span class="font-semibold text-[#4285F4]">Google</span></figcaption></figure>`;
   const half = Math.ceil(REVIEWS.length / 2);
@@ -1818,7 +4597,7 @@ const REVIEWS = [
     const el = document.getElementById(id);
     el.innerHTML = list.map(r => card(r, false)).join('') + list.map(r => card(r, true)).join('');
   });
-})();
+});
 
 
 /* ============================================================
@@ -1827,7 +4606,7 @@ const REVIEWS = [
    ============================================================ */
 const SPOTLIGHT = [{"q": "I have always held Mr. O'Reilly in the highest regard as an individual of high moral character and impeccable ethical standard. He fights for justice and good, representing those who need help to stand up to stronger, more powerful interests.", "a": "John Moseley", "r": "Chief Commercial Officer, Port of Houston Authority"}, {"q": "If you are looking for a lawyer with the true New York Irishman's attitude, this lawyer is for you. Ed rolls up his sleeves and digs in… It is like your own pit bull with an Irish twist.", "a": "Andrew P.", "r": "USMC"}, {"q": "I haven't found an attorney that has his character traits of honesty, integrity and compassion for his clients… YES… an attorney with a HEART.", "a": "William H.", "r": "Client"}, {"q": "Ed is knowledgeable, seasoned, efficient, and has strong ties to the judicial community in Long Beach.", "a": "LBM", "r": "Client"}, {"q": "“Eddie” is a HUGE advocate in helping Veterans… it's as plain as day to see how successful and caring and wanting to give back to the people in his community he is!", "a": "Vinnie Howard", "r": "U.S. Marine Corps veteran"}, {"q": "Mr. O'Reilly is intelligent, ethical, trustworthy & advocates for his clients' best interests. The Los Angeles Police Emerald Society are proud to have Mr. O'Reilly as a member of our organization.", "a": "Tom Keleher", "r": "President, Los Angeles Police Emerald Society"}, {"q": "Mr. O'Reilly has a reverence for the law and it shows in his tenacity… I HIGHLY recommend his firm.", "a": "Billy O'Connor", "r": "Author, Ret. NYFD"}, {"q": "I have always found Ed to be an upstanding individual in every way. Ed has always comported himself in a professional manner. Ed has a very strong sense of justice.", "a": "Philip Z.", "r": "Retired NYPD"}];
 const REVIEW_WALL = [{"t": "text", "q": "Mr. O'Reilly is a great lawyer. He is honest and hard working. If you are looking for a lawyer with the true New York Irishman's attitude, this lawyer is for you. Ed rolls up his sleeves and digs in. He tries every approach he can to solve your problems without court. If you have to go to court, watch this guy go. It is like your own pit bull with an Irish twist. He will fight and fight hard and does not take no for an answer. This guy will get it done and done right the first time!", "a": "Andrew P.", "r": "USMC"}, {"t": "shot", "id": "ada4b67cb881d7107ab0205c5dcc7bd6", "w": 348, "h": 272, "a": "John Moseley, Chief Commercial Officer, Port of Houston Authority", "s": "Letter"}, {"t": "text", "q": "I have known Ed for many years. He has helped me on many occasions and has been very successful on all counts. I haven't found an attorney that has his character traits of honesty, integrity and compassion for his clients and his need to service them with all his heart. YES... an attorney with a HEART. Unheard of by me until I met Ed. He has been very generous with his time for me to the point of Pro Bono which is a very distinctive part of his personality. Have never hesitated to refer him to anyone and will continue. Ed keep up the good work and GOD BLESS YOU for being who you are.", "a": "William H.", "r": ""}, {"t": "text", "q": "Ed is knowledgeable, seasoned, efficient, and has strong ties to the judicial community in Long Beach. He has helped me with a few different matters and I don't hesitate to call him for legal advice or representation. I highly recommend him!", "a": "LBM", "r": ""}, {"t": "shot", "id": "13d15135b3cf1b265b523a353aef0a76", "w": 337, "h": 694, "a": "Anne and Grant Bergstedt", "s": "Google"}, {"t": "photo", "id": "0f50c1bcc2266d238e1fe139cdc7c428", "w": 290, "h": 227, "c": "Marine Corps League — certificate of appreciation, 2023"}, {"t": "text", "q": "After having a nightmare experience with a landlord, I realized on top of it all she was keeping my entire security deposit illegally. Long story short, attorney Edward J. O'Reilly contacted the landlord, knowing the law, and my money was returned in just a few short days. He really is the one you want on your side fighting for your rights! He'll get the job done quickly and painlessly! Thank you again!", "a": "M. Goodman", "r": ""}, {"t": "shot", "id": "78edc9fa470d2aa75c1158ac9186bd48", "w": 302, "h": 340, "a": "Delvina Torres", "s": "Google"}, {"t": "text", "q": "Being involved in a situation that involved my daughter's school not following the law or their word, it prompted us to find Mr. O'Reilly's law office. I was very worried about contacting a lawyer and all the stress dealing with my daughter's principal and teachers. Mr. O'Reilly really ran with it and took care of this situation. I am very pleased and now stress free; this entire situation has been resolved all thanks to Mr. O'Reilly.", "a": "Robert Amador", "r": "March 2, 2020"}, {"t": "text", "q": "Extremely professional, polite, and above all else friendly and honestly cares about his clients! Refreshing to have a lawyer who isn't just in it for the money, he actually enjoys fighting for you! I've used Ed for years now for everything from forming my LLC to helping in traffic matters. No matter how small the task he always gives me 100% and is upfront, honest and always does his due diligence. Thanks for the years of work and dedication!", "a": "Jeff M.", "r": ""}, {"t": "shot", "id": "512c0a82a2aba4056208d85205e6750a", "w": 324, "h": 291, "a": "Richard OConnor", "s": "Google"}, {"t": "photo", "id": "cca4bc56e5d181820ee296b42f728495", "w": 268, "h": 258, "c": "Edward J. O’Reilly at the Edward R. Roybal Federal Building"}, {"t": "text", "q": "Ed helped me out recently with a lawsuit I had against me. Ed was able to get me out of it using his savviness and expertise in the industry of transportation. If you want someone to help you out straight up and no run around talk to Ed, he goes to work right away and you will be glad he is on your side. Although I really don't want to ever have to call him again (as it PROBABLY will mean I'm in trouble if I do), I will definitely contact him next time I'm in a bind.", "a": "Eric E.", "r": "Long Beach, CA"}, {"t": "shot", "id": "506b7482635da5e6256555c51fcc8c48", "w": 355, "h": 192, "a": "Sean Mulvihill", "s": "Google"}, {"t": "text", "q": "I've had dealings with other attorneys and don't find out how timid they are until you've hired them. Ed is a bulldog, just unleash him and let him go. He takes a very proactive approach and gets going. Well money spent. His New York forwardness, clever tactics, he gets the job done. Highly recommended.", "a": "Milana Fasci", "r": "November 14, 2017"}, {"t": "text", "q": "I am so grateful my friend referred me to Ed! I had a problem with a previous employer and I immediately contacted Ed for help. He had great advice and helped me with my problem. Very cool and easy to work with, and the best part is I got fast results. If you need someone to help you with employer disputes, Edward is very knowledgeable and proficient in that area. Thanks Ed!", "a": "N.R.", "r": ""}, {"t": "shot", "id": "837baa958381844d0da1807048864cf5", "w": 341, "h": 466, "a": "Jhoselin Lopez", "s": "Google"}, {"t": "photo", "id": "59728caa2dbb728bb1e6aa4d995a7df6", "w": 348, "h": 232, "c": "Clients & friends of the firm"}, {"t": "text", "q": "Mr. O'Reilly is intelligent, ethical, trustworthy & advocates for his clients' best interests. The Los Angeles Police Emerald Society are proud to have Mr. O'Reilly as a member of our organization.", "a": "Tom Keleher", "r": "President, Los Angeles Police Emerald Society"}, {"t": "shot", "id": "485c604ce991b3ffc94f55a795e06d95", "w": 269, "h": 260, "a": "Erin Oehme", "s": "Google"}, {"t": "text", "q": "We need a lot more lawyers like you, that make people happy.", "a": "L.W.", "r": ""}, {"t": "text", "q": "I'm so happy people have you in their corner.", "a": "D.B.G.", "r": ""}, {"t": "shot", "id": "8c7b04ac61a06650776b54576f94cc9e", "w": 266, "h": 431, "a": "Stephanie Redd", "s": "Google"}, {"t": "photo", "id": "36e9c656eb58bad486a0d169d3ebd1d6", "w": 314, "h": 205, "c": "Clients & friends of the firm"}, {"t": "text", "q": "Ed is a true professional and knows exactly how to handle situations when they come his way. I truly appreciate all of the help you've given me and my fiancé. Thank you for always being there for us!", "a": "Thomas Villarreal", "r": ""}, {"t": "shot", "id": "bb650ed87058d1b92e3f0705775f6057", "w": 286, "h": 244, "a": "A client", "s": "Text message"}, {"t": "text", "q": "Bravo! You do the Lord's work...", "a": "T.B.", "r": ""}, {"t": "text", "q": "Very balanced, and stands out to be a strong advocate for people's rights, we are thankful that there are people like him around. Going through these posts really gives us self assurance and confidence.", "a": "R.R.U.", "r": ""}, {"t": "shot", "id": "4174f73c817a90fed8817a48e9f137a6", "w": 268, "h": 363, "a": "Edward “Ed” Sylvester", "s": "LinkedIn"}, {"t": "photo", "id": "1fe45f9508264d6870e1e8707855080f", "w": 368, "h": 343, "c": "Outside the courthouse"}, {"t": "text", "q": "Mr. O'Reilly was referred to me by a friend as I was in search of an attorney to handle some legal issues. Mr. O'Reilly and his staff made my experience less painful and handled my issues promptly and professionally. I would most definitely refer Mr. O'Reilly to anyone who is seeking an attorney. Thank you for all your help.", "a": "Kimberly", "r": ""}, {"t": "shot", "id": "352692c12f80ffe1f5d16298b62e5b4a", "w": 348, "h": 292, "a": "Laura Patti", "s": "Google"}, {"t": "text", "q": "Edward O'Reilly is an excellent candidate for anyone seeking an honest and up front attorney. He is committed to his cases and makes himself available to his clients during the legal process. He is hard working and determined to settle your case quickly and to your satisfaction. He has helped me on several matters and I have been happy each time.", "a": "Dr. Luis Carlos Rodriguez", "r": "U.S.C."}, {"t": "text", "q": "I have utilized Mr. O'Reilly's law office three times. I was impressed with his diligence, energy and attention to detail. If I wasn't satisfied, obviously I wouldn't repeatedly use him. Mr. O'Reilly has a reverence for the law and it shows in his tenacity. He was also more than fair in pricing. I HIGHLY recommend his firm.", "a": "Billy O'Connor", "r": "Author, Ret. NYFD"}, {"t": "shot", "id": "cfc4f4ca4ddc8f2e5bb22fee19c3b803", "w": 303, "h": 238, "a": "Christine Louise Brown", "s": "Facebook"}, {"t": "photo", "id": "a146794fa72588439eb4f8e60741d31d", "w": 296, "h": 338, "c": "Clients & friends of the firm"}, {"t": "text", "q": "Mr. O'Reilly is very knowledgeable and was a huge asset to me with my legal issues. Would highly recommend him for your legal needs.", "a": "F. Betancourt", "r": ""}, {"t": "shot", "id": "68380605e284d8b812878418de992cc9", "w": 262, "h": 312, "a": "Nikki Membreno", "s": "Google"}, {"t": "text", "q": "Ed was referred by a close friend. In the past, I've had nothing but trouble with attorneys, so I was hesitant to call. I took a shot, called him explaining my situation. He told me my options and was extremely professional and down to earth, put me at ease right away. He got me through a really tough dire situation. He is extremely patient, down to earth, knowledgeable and experienced, and he doesn't seem to be all about money like the other guys; he only charged me a fraction of what the others wanted.", "a": "Darryl H.", "r": ""}, {"t": "text", "q": "If you are looking for a lawyer who truly cares about his clients Ed O'Reilly is the lawyer for you. My nephew was being bullied at his school. My nephew has special needs and is highly functioning autistic. The school refused to take care of the problem. With no other option and feeling helpless in such a tough situation, we decided to take legal action. Ed O'Reilly championed my nephew's case and made sure that he got the attention of the school board and district. Soon after there was someone who was there to watch over the bully and quickly put an end to the horrible experiences that my nephew had been enduring due to lack of action on the staff's part. We were very happy with the results and comforted to have such a caring person representing our nephew and championing his cause. We are forever grateful for his help & subsequently my nephew's grades have gone up, as he is able to just do his school work in a non-hostile environment. This lawyer will go above and beyond for his clients. Thank you Ed O'Reilly!", "a": "", "r": ""}, {"t": "shot", "id": "d82309467309e36dc5a550783f6890c3", "w": 269, "h": 262, "a": "David Harder", "s": "Google"}, {"t": "photo", "id": "123aaabaa6c9a3fe6ad199cc755b6ce3", "w": 274, "h": 248, "c": "Clients & friends of the firm"}, {"t": "text", "q": "Ed is a well-rounded lawyer. He is my “go to” for any legal issues. He is excellent at case law research and does well in the courtroom, too. For anything at all, from a Living Trust to criminal cases, Ed will succeed on your behalf. He genuinely cares and is very approachable.", "a": "Edward Sylvester", "r": ""}, {"t": "shot", "id": "06bac599b9ff817686a9474ef1c5e1b5", "w": 262, "h": 205, "a": "Joshua Howard", "s": "Google"}, {"t": "text", "q": "Thanks for your services. I am disgusted with how we are being treated and am appreciative that you are in our corner.", "a": "D.R.", "r": "Terminal VP"}, {"t": "text", "q": "Mufasa says ... One of the most honest hard-working successful Attorneys you'll have the pleasure of doing business with! I recommend this guy whole heartedly! TWO THUMBS UP .... WAY UP!!!! :-)", "a": "EMJ", "r": ""}, {"t": "shot", "id": "7d6e97f1d45128639ec03d2fcc0950f2", "w": 321, "h": 273, "a": "Evan Garcia", "s": "Google"}, {"t": "photo", "id": "e7fda9d445b0fd5370aad6d780b9a7fd", "w": 341, "h": 227, "c": "The harbor at sunset"}, {"t": "text", "q": "Ed has been great to me. He has counseled me through a couple of court matters as well as a couple of financial decisions over the last 12 years. I found him to be very reputable, honest and caring. I don't just consider Ed an attorney, I consider him a friend. I highly recommend Ed O'Reilly!", "a": "Sean Patrick Stidham", "r": ""}, {"t": "shot", "id": "7958d959b2dac0786384350e726f5545", "w": 513, "h": 251, "a": "Lindsey De La Torre", "s": "Facebook"}, {"t": "text", "q": "Mr. O'Reilly is a special lawyer in that he is experienced, honest, professional and quite intelligent... I recommend Edward without hesitation and feel confident that you will be pleased with his representation of your legal interests.", "a": "Patrick Sauders", "r": "Private Investigator"}, {"t": "text", "q": "I have always found Ed to be an upstanding individual in every way. Ed has always comported himself in a professional manner. Ed has a very strong sense of justice.", "a": "Philip Z.", "r": "Retired NYPD"}, {"t": "shot", "id": "7f6f6c65c647da30099f02c0cbfeb1f4", "w": 318, "h": 175, "a": "Brandy Koehler", "s": "Google"}, {"t": "photo", "id": "ca46b1c642dc3c321aeecbc85a237345", "w": 299, "h": 197, "c": "Clients & friends of the firm"}, {"t": "text", "q": "Great attorney who actually cares about his clients! Goes out of his way to get to the truth, is also highly informative and reassuring. So glad I found Mr. O'Reilly.", "a": "CJL", "r": ""}, {"t": "shot", "id": "a50ce7dccf0c610b4f30bc25d716e35d", "w": 299, "h": 199, "a": "Tony Serrano", "s": "Google"}, {"t": "text", "q": "Since I've known Ed, I have referred friends to him for legal matters. He handled those matters professionally and very competently.", "a": "JS, Esq.", "r": ""}, {"t": "text", "q": "This place has a wonderful work atmosphere. Mr. O'Reilly has a wonderful work ethic and is superior to others in his field. I highly recommend him.", "a": "Dave C.", "r": ""}, {"t": "shot", "id": "02debe399abfefc9769509ac3855bcf2", "w": 281, "h": 367, "a": "Matt de Leon", "s": "Google"}, {"t": "photo", "id": "dd93139fe142abbeff9887f126962b11", "w": 170, "h": 265, "c": "Meeting with a client"}, {"t": "text", "q": "We are all so happy!! J was successful in winning full custody of her daughter Friday. M didn't even show up. After reading the declaration, the judge immediately granted J full custody and M supervised visitation every other Saturday. Thank you so much for helping us! I really don't think that it would have been this easy if you hadn't assisted her in writing her declaration. I mean come on — that thing rocked when it was finished.", "a": "JD", "r": ""}, {"t": "shot", "id": "7169c70e9339e111ee60542974fe46a2", "w": 323, "h": 291, "a": "Mike Hopper", "s": "Google"}, {"t": "text", "q": "EVERY TIME I HAVE NEEDED THIS GUY HE HAS SHOWED UP BEYOND WHAT WAS ASKED FROM HIM! VERY KIND, SMART AND KNOWS HIS STUFF!!! WOULD USE HIM AGAIN AND ENCOURAGE YOU TO DO THE SAME! :-)", "a": "Mr. E. Johnson", "r": ""}, {"t": "text", "q": "I have had the HONOR of knowing Edward J O'Reilly since the 5th grade (1972). We kinda lost touch after high school, college and my time in the Marine Corps. We reconnected in 2012 as he was on a layover in Minnesota. It was so exciting to hear and see all of his accomplishments over the years! I now live in Florida and we correspond more now than ever! “Eddie” is a HUGE advocate in helping Veterans. We have communicated back and forth about some of the cases in which he has helped other Vets who came into some trouble. He helped me personally come to the aid of the daughters of a Marine Chief Warrant Officer 4 who had passed in California. He had a very expensive bicycle that he wanted to donate to help a Vet. I was the go between and delivered it personally to the CEO of The SHEEPDOG PROGRAM in Melbourne, FL (that helps transitioning Veterans). In looking at the photos of his Law Offices and surrounding areas, it's as plain as day to see how successful and caring and wanting to give back to the people in his community he is! As a Brother “Bronxite,” I have been truly blessed in having him as a part of my life! Thanks for all you have done, continue to do and in the future as well!", "a": "Vinnie Howard", "r": "U.S. Marine Corps veteran"}, {"t": "shot", "id": "f86d093f4f2fe4b4f4480351d8e97fb1", "w": 269, "h": 174, "a": "Karl Rashad", "s": "Google"}, {"t": "photo", "id": "00d50d8007d26ebec99ef434d9a5a9fc", "w": 327, "h": 435, "c": "Edward J. O’Reilly"}, {"t": "text", "q": "Hey, thank you for your help Ed. I really appreciate you coming through for me. You are very professional. I will recommend you and your team to any of my friends or family that are in need of legal advice or representation. Thank you again.", "a": "Joseph M.", "r": ""}, {"t": "shot", "id": "a20f949a1c3decbde07ab59684c4fc8a", "w": 255, "h": 394, "a": "Molly Dean", "s": "Google"}, {"t": "text", "q": "El señor Edward O'Reilly es una persona de confianza, respetuoso, organizado y con una gran coneccion con la corte de Long Beach; lo e conocido por unos años y no hay otro abogado que consulte si no es el. Es muy atento y conciderado, siempre busca la manera de hacer las situasiones mas sencillas y faciles de entender y manejar. Es muy positivo y tiene un gran corazon. El me a ayudado en algunos casos y por mi experiencia con el yo lo recomiendo a todos los que tengan de una pregunta legal hasta un caso mayor. Es atrabancado y no le tiene miedo a nada! Y aparte es mas economico que cualquier otro abogado. Gracias por todo Señor O'Reilly!", "a": "G.B.", "r": "", "lang": "es"}, {"t": "text", "q": "When it comes to the system trying to give you a raw deal, Ed is a true man for the people.", "a": "Vincent J.", "r": ""}, {"t": "shot", "id": "5f3d4344b266b9826c752d98d62f4ac9", "w": 283, "h": 412, "a": "Yvonne Kelly-Brazell", "s": "Recommendation"}, {"t": "photo", "id": "826e980ae7c219e8e811fd9cacf9fee4", "w": 289, "h": 193, "c": "Clients & friends of the firm"}, {"t": "text", "q": "Excellent services and great communication. Mr. O'Reilly went above and beyond to help.", "a": "Jerry Stewart", "r": "February 1, 2020"}, {"t": "shot", "id": "b555f2e675bbca6395a53fba445a8f4f", "w": 274, "h": 521, "a": "Kimberly McCabe", "s": "Google"}, {"t": "text", "q": "You rock Mr. Attorney. Thank you from the bottom of my heart!", "a": "M.G.", "r": ""}, {"t": "text", "q": "A true professional! If you are looking for an excellent attorney, look no further! Do you want to win? Retain a winner! I am disabled... I got compassion from Mr. O'Reilly. He is an honest man and he is factual.", "a": "Aileen MH", "r": ""}, {"t": "shot", "id": "577e28d0fb5894a57ba311d7ceac73af", "w": 309, "h": 178, "a": "Billy Trott", "s": "Facebook"}, {"t": "photo", "id": "02709004908c0715930778ef50ac7cc9", "w": 294, "h": 279, "c": "Clients & friends of the firm"}, {"t": "text", "q": "Highly recommend! 5 STARS. Found via Google. Answers/returns calls. Was able to inform me of my options over the phone; we took the necessary steps immediately. Very organized. Always a reasonable time frame as well as emergency basis. Meets all deadlines, very thorough and works well with other attorneys, mediators, etc. Easy parking. Nice area near shore in Long Beach.", "a": "Brandie M.", "r": ""}, {"t": "shot", "id": "66350e10acf6eebcfafc5439c6b7cf1a", "w": 289, "h": 413, "a": "Jason Moschetto", "s": "Google"}, {"t": "text", "q": "The highlight of his services is that Mr. O'Reilly and his staff Amanda have been understanding, compassionate, empathetic and patient with me and my special needs child. Ed and Amanda always listen to my needs and honor what I say. Amanda has been very helpful in communicating and relaying my messages throughout my ongoing issues with the most delightful energy and positive attitude, excellent customer service even when I feel comfortable enough to be myself and casual. I appreciate their hard work, efforts and the progress we've achieved so far. I value them for standing up for my family and defending us. I thank God I have them in my corner and that they have my back. I spoke to many attorneys but I did not feel they were sincere. Mr. O'Reilly has great principles and beliefs; he is a good man in this world, there are not many attorneys like him. I have and will always refer friends and family to Edward O'Reilly. Mr. O'Reilly makes it happen!", "a": "", "r": ""}, {"t": "text", "q": "Mr. O'Reilly recently assisted me with a business issue and he was able to resolve this issue immediately. I would highly recommend Mr. O'Reilly if you are looking for excellent legal help.", "a": "Timothy Mederios", "r": ""}, {"t": "shot", "id": "93e96c406f9bd89546a2f22d5bfeeed3", "w": 290, "h": 350, "a": "Tracey Sussman", "s": "Google"}, {"t": "photo", "id": "703fa8e0b2af9eceeef0b51706035e06", "w": 289, "h": 216, "c": "Clients & friends of the firm"}, {"t": "text", "q": "Eddie was recommended by a friend. He handled my situation professionally, and gave me sound advice. He is a passionate guy and I appreciate everything he did. I would and will recommend him to anyone looking for a good attorney.", "a": "Matt Betz", "r": ""}, {"t": "text", "q": "Ed O'Reilly recently helped me with some legal issues from my past. Since it had been about 7 years, the prosecutors and judge considered me in the wind, and assumed that I had basically thumbed my nose at the original sentence (DUI classes and some fines). The whole situation could have been really bad, and I was looking at receiving the maximum penalty for my cases and serving 1 1/2 years in jail. Ed is a very seasoned attorney, and although I felt nervous, I was confident with him by my side. The matter ended up being settled in my favor, and I have no doubt that without Ed, the circumstances would have been much different for me. Ed O'Reilly has been practicing law in Long Beach for so long, he has ties in his community, and is well respected throughout the local judicial system. This was immediately apparent, and should be a huge pro to anyone considering retaining an attorney in Long Beach.", "a": "LB", "r": ""}, {"t": "text", "q": "Edward O'Reilly has helped me on several occasions and he truly fights for his clients! He is honest and will take care of your case and explain everything in detail to you. If you are looking for someone who truly cares and is honest, he is the lawyer for you! I will always go to Mr. O'Reilly because he has done such an excellent job for me and my family above and beyond expectations!", "a": "L. Ruiz", "r": ""}, {"t": "photo", "id": "d7e3c308c5c65da26c131d9b17669ed0", "w": 265, "h": 272, "c": "Stand up for your rights"}, {"t": "text", "q": "Mr. O'Reilly is honest and hard working. He is a family man. He has helped me with legal advice and if I ever have to go to court to defend myself, he is who I would want in my corner. There is only one business card that I carry with me at all times: Edward O'Reilly's. I've known Mr. O'Reilly for nearly 20 years. I know that if I EVER need help, he will be there for me and my family. Honesty, integrity, intelligence, perseverance, determination, compassion and understanding. Those are the words that describe Mr. O'Reilly for me. I highly recommend him to anyone looking for an attorney to represent them.", "a": "Andrew Manning, PhD", "r": ""}, {"t": "text", "q": "Ed O'Reilly has provided me with professional advice that has made a world of a difference on multiple occasions. He is an honest, hard-working guy and will fight til' the bitter end to make things right.", "a": "Lacey Babcok", "r": ""}, {"t": "text", "q": "I wouldn't trust anyone else. Mr. O'Reilly is honest, reliable, and so smart and well versed in the law. You won't regret hiring him to fight for you!", "a": "Elizabeth AC", "r": ""}];
-(function reviewsFeature() {
+later(function reviewsFeature() {
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // --- Spotlight
   const q = document.getElementById('spotQ'), who = document.getElementById('spotWho'), role = document.getElementById('spotRole');
@@ -1923,7 +4702,7 @@ const REVIEW_WALL = [{"t": "text", "q": "Mr. O'Reilly is a great lawyer. He is h
     wall.querySelectorAll('.rw-card').forEach(c => { c.hidden = !(f === 'all' || c.dataset.type === f); });
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }));
-})();
+});
 
 
 /* ============================================================
@@ -1933,7 +4712,7 @@ const REVIEW_WALL = [{"t": "text", "q": "Mr. O'Reilly is a great lawyer. He is h
    ============================================================ */
 const PRACTICE_PAGES = {"employment": {"title": "Employment & Labor Law", "short": "Employment Law", "lead": "Wrongful termination, discrimination, harassment, wage and hour disputes and employment contracts, for employees and employers alike.", "chips": ["Labor Law", "Wrongful Termination", "Discrimination", "Sexual Harassment", "Hostile Work Environment", "Wage & Hour", "Employment Contracts", "Business Owner Rights", "Fair Pay Act Claims"], "blocks": [["p", "Employment law encompasses the legal rights and obligations that govern the relationship between employers and employees. It covers various aspects such as hiring, termination, discrimination, harassment, wage and hour disputes, workplace safety, and employee benefits. O'Reilly Law Associates helps both employers and employees navigate these legal issues and ensure compliance with relevant laws and regulations."], ["p", "Some examples of employment-related disputes include wrongful termination, discrimination based on factors such as race, gender, age, or disability, sexual harassment, wage and hour disputes, violations of employment contracts or non-compete agreements, denial of employee benefits, workplace safety violations, and retaliation for whistleblowing or exercising legal rights. These are just a few examples, as employment-related disputes can arise in various contexts and circumstances."], ["p", "We provide legal advice and guidance on employment-related matters, such as contracts, workplace policies, and compliance with labor laws. We also handle disputes and litigation related to wrongful termination, discrimination, harassment, wage disputes, and other employment-related issues. Additionally, O'Reilly Law Associates can assist in negotiating settlements, representing clients in administrative hearings or court proceedings, and advocating for our clients' rights and interests."], ["lead", "Common resolutions for employment-related disputes can include:"], ["ol", [["Negotiated Settlements", "Parties may reach a mutually agreeable resolution through negotiation, often involving financial compensation, changes in workplace policies, or other remedies."], ["Mediation", "A neutral third party facilitates discussions between the parties to help them find a resolution. Mediation can be a less adversarial and more collaborative approach."], ["Arbitration", "Parties present their case to an arbitrator or panel of arbitrators who make a binding decision. This process is similar to a court trial but is typically less formal and more streamlined."], ["Litigation", "If a resolution cannot be reached through negotiation, mediation, or arbitration, the dispute may proceed to court, where a judge or jury will make a final decision."]]], ["p", "The appropriate resolution method depends on the specific circumstances of the dispute and the preferences of the parties involved."]]}, "transportation": {"title": "Transportation, Maritime & Admiralty Law", "short": "Transportation Law", "lead": "Transportation contracts, trucking and warehousing, cargo claims, demurrage and per diem disputes, trucking and maritime accidents, and customs and import–export compliance.", "chips": ["Maritime Law", "Admiralty Law", "Trucking", "Warehousing", "Customs", "Import-Export", "Cruise Ship Claims", "Cargo Claims", "Demurrage & Per Diem", "Lemon Law"], "blocks": [["p", "Transportation law encompasses the legal regulations and issues related to various modes of transportation, including road, rail, air, and maritime. It covers areas such as transportation contracts, liability and insurance, regulatory compliance, licensing, safety regulations, environmental concerns, and international transportation agreements. O'Reilly Law Associates can assist clients in navigating these legal complexities and ensuring compliance with applicable laws and regulations in the transportation industry."], ["lead", "Some common legal issues in transportation law include:"], ["ol", [["Contract Disputes", "Disputes may arise regarding transportation contracts, such as issues related to terms, performance, payment, or breach of contract, including disputes involving per diem and demurrage charges, and collections."], ["Liability and Insurance", "Determining liability in transportation accidents, such as trucking or maritime accidents, and addressing insurance coverage for damages and injuries."], ["Regulatory Compliance", "Ensuring compliance with federal, state, and international regulations governing transportation, including licensing, permits, safety standards, and environmental regulations."], ["Employment and Labor", "Addressing employment issues specific to the transportation industry, such as driver classification, wage and hour disputes, and compliance with labor laws."], ["Cargo Claims", "Handling disputes related to damaged or lost cargo during transportation, including issues of responsibility, insurance coverage, and compensation."], ["International Trade", "Navigating legal issues related to customs, import/export regulations, trade agreements, and compliance with international transportation laws."]]], ["p", "These are just a few examples, as transportation law is a complex and diverse field with various legal issues that can arise depending on the specific mode of transportation and industry involved."], ["lead", "Some recent developments in transportation law include:"], ["ol", [["Autonomous Vehicles", "The emergence of autonomous vehicles has raised legal questions regarding liability, insurance, regulatory frameworks, and the interaction between autonomous and traditional vehicles."], ["Drone Regulations", "The rapid growth of unmanned aerial vehicles (drones) has prompted the development of regulations governing their operation, including airspace restrictions, privacy concerns, and licensing requirements."], ["E-commerce and Last-Mile Delivery", "The rise of e-commerce has led to increased focus on regulations and legal issues surrounding last-mile delivery, including issues related to congestion, parking, and the use of public spaces for delivery operations."], ["Ride-Sharing and Transportation Network Companies", "The legal landscape has evolved to accommodate ride-sharing services like Uber and Lyft, with regulations addressing driver classification, safety standards, insurance requirements, and licensing."], ["Environmental Regulations", "Transportation law has seen increased attention on environmental concerns, such as emissions regulations, fuel efficiency standards, and efforts to promote sustainable transportation options."]]], ["p", "These developments reflect the evolving nature of transportation and the need for legal frameworks to address emerging technologies, changing business models, and environmental considerations in the transportation industry."]]}, "personal": {"title": "Personal Injury, Accidents, Wrongful Death & Civil Rights Violations", "short": "Personal Injury", "lead": "Car accidents, medical malpractice, workplace injuries, product liability, elder abuse, catastrophic injuries, wrongful death and civil rights violations.", "chips": ["Accidents", "Wrongful Death", "Work-Related Injury", "Medical Malpractice", "Elder Abuse", "Defamation", "Emotional Distress", "Civil Rights Violations"], "blocks": [["p", "Are you in need of legal representation? Look no further! Our team of experienced attorneys is here to provide you with top-notch legal services tailored to your specific needs. Contact us today to discuss your case and find out how we can help you."], ["p", "O'Reilly Law Associates handles a wide range of cases, including car accidents, medical malpractice, workplace injuries, product liability, elder abuse, catastrophic injuries, wrongful death and more."], ["p", "We handle cases involving defamation, intentional infliction of emotional distress, civil rights violations, and business torts. We have a proven track record of success in these areas and are committed to fighting for your rights and seeking the justice you deserve."], ["lead", "If you are involved in an accident, here are some steps to consider:"], ["ol", [["Ensure Safety", "Check for injuries and move to a safe location if possible."], ["Contact Authorities", "Call emergency services to report the accident and request medical assistance if needed."], ["Gather Information", "Exchange contact, insurance, and vehicle details with the other party involved. Also, collect information from any witnesses."], ["Document the Scene", "Take photos or videos of the accident scene, including damages to vehicles and any visible injuries."], ["Report to Insurance", "Notify your insurance company about the accident as soon as possible."], ["Seek Medical Attention", "Even if you don't feel injured, it's important to get a medical evaluation to identify any hidden injuries."], ["Consult an Attorney", "If there are significant damages, injuries, or liability concerns, it may be wise to consult with a personal injury attorney who can guide you through the legal process and protect your rights."]]], ["p", "Remember, every accident is unique, so it's essential to adapt these steps based on the specific circumstances."], ["h", "Civil rights violations"], ["p", "Civil rights violations occur when an individual's rights, as protected by law, are infringed upon by a person or entity, including employers. These violations can include discrimination, police misconduct, unlawful arrests, denial of due process, and more. If you believe your civil rights have been violated, we can provide guidance and help you seek justice."], ["h", "The personal injury process"], ["p", "The process of filing a personal injury lawsuit typically involves several steps: gathering evidence, filing the complaint, discovery (exchanging information with the other party), negotiation or settlement discussions, and if necessary, going to trial."], ["lead", "O'Reilly Law Associates can provide valuable assistance in personal injury cases by:"], ["ol", [["Investigating the incident", "We can gather evidence, interview witnesses, and reconstruct the events to establish liability."], ["Determining damages", "We can assess the full extent of the damages, including medical expenses, loss of income, pain and suffering, and future care needs."], ["Negotiating with insurance companies", "We can handle discussions and negotiations with insurance companies to seek a fair settlement."], ["Representing you in court", "If a fair settlement cannot be reached, we can represent you in court and present a strong case on your behalf."], ["Providing guidance and support", "We can guide you through the legal process, answer your questions, and provide support during a difficult time."]]], ["p", "Common defenses in personal injury cases can include arguing that the injured party was partially or fully at fault for the accident, claiming that the injured party assumed the risk of the activity that caused the injury, or disputing the extent of the injuries and damages. Each case is unique, so it's important to consult with us to understand the specific defenses that may apply to your situation."], ["p", "The potential outcomes of a personal injury lawsuit can vary. If successful, you may be awarded compensation for medical expenses, lost wages, pain and suffering, and other damages. However, the specific outcome depends on the facts of your case, applicable laws, and the decisions of the court or jury. It's best to consult with O'Reilly Law Associates for a more accurate assessment based on your situation."]]}, "real": {"title": "Real Estate Law", "short": "Real Estate Law", "lead": "Property transactions, contracts and title searches, and disputes from boundary lines and easements to lis pendens, quiet title and partition actions.", "chips": ["Real Estate Disputes", "Boundary Disputes", "Title Actions", "Lis Pendens", "Quiet Title", "Landlord-Tenant", "Fraud", "Commission Issues", "Partition Actions"], "blocks": [["p", "O'Reilly Law Associates handles legal matters related to property transactions, such as buying or selling real estate, drafting and reviewing contracts, conducting title searches, and resolving disputes. We ensure that all legal aspects of a real estate transaction are properly handled."], ["p", "We commonly deal with issues such as property disputes, title issues, zoning and land use regulations, contract disputes, foreclosure proceedings, landlord-tenant disputes, and environmental concerns related to real estate transactions."], ["h", "Resolving property disputes"], ["p", "We handle property disputes by conducting a thorough analysis of the situation, reviewing relevant documents and contracts, researching applicable laws, and representing our clients in negotiations or litigation if necessary. We aim to resolve the dispute in the best interest of our clients, whether through negotiation, mediation, or court proceedings."], ["p", "Some common types of property disputes include boundary disputes (disagreements over property lines), easement disputes (conflicts regarding the right to use someone else's property), landlord-tenant disputes (issues related to leases and rental agreements), title disputes (disputes over ownership of the property), and construction disputes (conflicts arising from construction projects on the property)."], ["h", "Lis pendens & quiet title"], ["p", "A lis pendens is a legal notice filed by a party to indicate that there is a pending lawsuit involving the property. It alerts potential buyers or lenders about the dispute. Quiet title actions, on the other hand, are legal actions taken to establish clear ownership of a property when there are competing claims or uncertainties regarding the title. O'Reilly Law Associates can assist in both types of cases to protect our clients' interests and resolve the disputes."], ["h", "Partition actions"], ["p", "When co-owners cannot agree on what to do with a property — siblings who inherited a home, former partners, or investors on title together — California law lets any co-owner ask the court to divide the property or order it sold and the proceeds split (Code of Civil Procedure § 872.010 et seq.). We represent owners on either side: compelling a sale, negotiating a buyout, or protecting your share and the credit you are owed for mortgage, taxes and improvements."], ["ul", ["Inherited and family property", "Partition by sale or in kind", "Co-owner buyouts and settlements", "Accounting for payments and improvements"]]]}, "business": {"title": "Business Law", "short": "Business Law", "lead": "Contracts, business formation, unfair business practices, business torts, insurance, collections, fraud, cyber law and cannabis-industry guidance.", "chips": ["Contracts", "Business Formation", "Unfair Business Practices", "Business Torts", "Insurance", "Collections", "Fraud", "Cannabis Law", "Cyber Law"], "blocks": [["p", "O'Reilly Law Associates provides legal advice and representation to businesses. We handle various legal matters such as contracts, intellectual property, employment law, and corporate governance, among others."], ["p", "We can assist with all of those areas and help with real estate transactions and disputes, drafting and reviewing contracts, addressing unfair business practices, navigating insurance matters, providing legal guidance in the cannabis industry, handling collections, addressing fraud cases, drafting professional contracts, and assisting with business formation."], ["h", "Unfair business practices"], ["p", "Unfair business practices can include deceptive advertising, price fixing, false or misleading statements about a competitor's products or services, unfair competition, trade secret misappropriation, and violations of consumer protection laws. O'Reilly Law Associates can help address these issues by providing legal advice, filing lawsuits, and seeking remedies on behalf of our clients."], ["h", "Business torts"], ["lead", "Business torts refer to wrongful actions committed by one business against another, resulting in harm or financial loss. Some common examples of business torts include:"], ["ol", [["Fraud", "Making false representations or concealing information to deceive another business."], ["Interference with Contract", "Intentionally causing a breach of contract between another business and a third party."], ["Unfair Competition", "Engaging in deceptive practices or unfair methods to gain an advantage over competitors."], ["Trade Secret Misappropriation", "Unauthorized use or disclosure of another business's confidential information or trade secrets."], ["Tortious Interference", "Intentionally interfering with another business's contractual or business relationships."], ["Defamation", "Making false statements that harm the reputation of another business."], ["Negligent Misrepresentation", "Providing false information or making misleading statements that cause harm to another business."]]], ["p", "These are just a few examples, and there are other types of business torts as well. Contact us to determine if your specific situation falls under a business tort and to understand your legal options."], ["h", "Cyber law"], ["p", "Cyber law covers the legal issues that arise online and with digital information, such as disputes over online contracts and transactions, online defamation, data breaches and privacy, and fraud committed over the internet. O'Reilly Law Associates can advise businesses and individuals on these issues and represent them when a dispute arises."]]}, "criminal": {"title": "Criminal Law", "short": "Criminal Law", "lead": "Representation, expungement and protective orders, with defense strategies built on the facts and advocacy in court.", "chips": ["Representation", "Expungement", "Protective Orders", "Legal Advice", "Defense Strategies", "Advocacy in Court"], "blocks": [["p", "A criminal charge puts your freedom and your record on the line. You deserve a defense built on the facts — investigated early and argued firmly."], ["lead", "Our criminal law services include:"], ["ul", ["Representation", "Expungement", "Protective orders", "Providing legal advice", "Building defense strategies", "Advocating for clients in court"]]]}, "civil": {"title": "Civil Litigation", "short": "Civil Litigation", "lead": "Civil courts throughout California, mostly Los Angeles and Orange County: contract, injury, employment and landlord–tenant disputes, including class actions.", "chips": ["Defense of Lawsuits", "Prosecution of Claims", "Pre-Litigation Solutions", "Mediation", "Trial", "Civil Restraining Orders"], "blocks": [["p", "O'Reilly Law Associates represents clients in legal disputes in civil courts throughout California, mostly in the Los Angeles and Orange County areas. Some common types of civil litigation cases include personal injury claims, breach of contract disputes, employment disputes, landlord-tenant disputes, intellectual property disputes, and medical malpractice cases. We have initiated dozens of civil lawsuits including class action claims."], ["p", "O'Reilly Law Associates often represents clients involved in contract disputes, including disagreements over payment terms, breach of contract (when one party fails to fulfill their obligations), disputes over the interpretation of contract terms, disputes over the quality or delivery of goods or services, or disagreements over the validity or enforceability of a contract."], ["h", "If you have been sued"], ["p", "If you have been sued, we can help by providing legal advice, assessing the strength of your case, conducting legal research, gathering evidence, drafting legal documents, negotiating with the opposing party, representing you in court proceedings, and advocating for your interests to achieve the best possible outcome in your civil litigation case. We can guide you through the complex legal process and protect your rights."], ["lead", "Our civil litigation services include:"], ["ul", ["Defense of lawsuits", "Prosecution of claims", "Pre-litigation solutions", "Mediation", "Trial", "Civil restraining orders"]]]}, "family": {"title": "Family, Trusts & Estates", "short": "Family and Trusts", "lead": "Living trusts, wills, prenuptial agreements, child custody, estate disputes and special-needs student advocacy.", "chips": ["Living Trusts", "Wills", "Prenuptial Agreements", "Child Custody", "Estate Disputes", "Special Needs Students"], "blocks": [["p", "Plan for the people you love, and protect them when those plans are challenged."], ["lead", "Our family, trust and estate services include:"], ["ul", ["Living trusts", "Wills", "Prenuptial agreements", "Child custody", "Estate disputes", "Advocacy for special-needs students"]], ["p", "We also draft living trusts as part of the firm's broader practice, and can coordinate with associated counsel when a matter calls for a specialist."]]}, "lemon": {"title": "Lemon Law", "short": "Lemon Law", "lead": "A new vehicle that keeps going back to the shop may qualify for repurchase or replacement under California’s Song-Beverly Consumer Warranty Act.", "chips": ["Repeat Repair Failures", "Repurchase & Replacement", "Warranty Disputes", "Dealer & Manufacturer Negotiations"], "blocks": [["p", "A new vehicle that keeps going back to the shop is more than an inconvenience. California’s Song-Beverly Consumer Warranty Act can require the manufacturer to repurchase or replace it."], ["lead", "Lemon law matters we handle include:"], ["ul", ["Repeat repair failures", "Repurchase and replacement claims", "Warranty disputes", "Dealer and manufacturer negotiations"]]]}};
 const PRACTICE_ORDER = ["employment", "transportation", "personal", "real", "business", "criminal", "civil", "family", "lemon"];
-(function practicePages() {
+later(function practicePages() {
   const dlg = document.getElementById('paPage');
   const panel = dlg.querySelector('.pp-panel');
   const title = document.getElementById('ppTitle'), chips = document.getElementById('ppChips'), body = document.getElementById('ppBody');
@@ -2044,7 +4823,7 @@ const PRACTICE_ORDER = ["employment", "transportation", "personal", "real", "bus
     b.addEventListener('click', () => open(key, b));
     row.append(b, link);
   });
-})();
+});
 
 /* ============================================================
    Home: YouTube video loads only when played (privacy-enhanced embed)
@@ -2160,7 +4939,7 @@ const STRIPE_LINKS = {
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* scroll animations set up in their own step, right after the page is built, so the two never run as one long block */
-setTimeout(function motion() {
+later(function motion() {
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
@@ -2197,7 +4976,14 @@ setTimeout(function motion() {
   gsap.to('#utility', { height: 0, ease: 'none', scrollTrigger: { start: 0, end: 110, scrub: true } });
 
   if (reduceMotion) return;
+  later(motionHero);
+  later(motionSections);
+  later(motionLower);
+});
 
+/* scroll animations, part 2: hero */
+function motionHero() {
+  if (!window.gsap) return;
   /* --- Hero intro: now pure CSS (see html.intro), so it never waits on scripts --- */
 
   /* --- foreground lifts away over the last stretch of the scrub (desktop) --- */
@@ -2214,6 +5000,11 @@ setTimeout(function motion() {
   gsap.to('#heroKnot', { rotation: 240, ease: 'none', scrollTrigger: { trigger: '#hero-scrub-section', start: 'top top', end: 'bottom top', scrub: 0.8 } });
 
 
+}
+
+/* scroll animations, part 3: section rules, reveals, marquees */
+function motionSections() {
+  if (!window.gsap) return;
   /* --- Self-drawing architectural rules --- */
   gsap.utils.toArray('.draw-x').forEach(el => {
     gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 55%', scrub: true } });
@@ -2239,6 +5030,11 @@ setTimeout(function motion() {
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: self => { boost = Math.max(boost, 1 + Math.min(Math.abs(self.getVelocity()) / 260, 7)); } });
   gsap.ticker.add(() => { boost += (1 - boost) * 0.06; loops.forEach(t => t.timeScale(boost)); });
 
+}
+
+/* scroll animations, part 4: lower sections */
+function motionLower() {
+  if (!window.gsap) return;
   /* --- Areas of law + investigations + awards + links: staggered reveals --- */
   const mm = gsap.matchMedia();
   [['.pa-card', 0.08], ['.reveal-aw', 0.07]].forEach(([sel, stg]) => {
@@ -2290,11 +5086,21 @@ setTimeout(function motion() {
   gsap.set('.com-tile', { opacity: 0, y: 30 });
   ScrollTrigger.batch('.com-tile', { start: 'top 94%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .8, stagger: .06, ease: 'power3.out' }) });
 
-  // Recalculate once images have sized the layout
+  // Re-measure once, only if images or fonts were still arriving when the triggers were made
   ScrollTrigger.sort();
-  window.addEventListener('load', () => ScrollTrigger.refresh());
-}, 0);
+  if (document.readyState !== 'complete') window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+}  /* end of motionLower */
 
+
+function drain() {
+  const fn = queue.shift();
+  if (!fn) return;
+  fn();
+  if (queue.length) setTimeout(drain, 0);
+}
+// start once the page has finished loading, so the page is measured once, with its final layout
+if (document.readyState === 'complete') setTimeout(drain, 0);
+else window.addEventListener('load', () => setTimeout(drain, 0), { once: true });
 }); /* DOMContentLoaded */
 </script>
 <script type="module">
@@ -2676,6 +5482,136 @@ async function start() {
 }
 const later = () => ('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 250);
 if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+</script>
+
+<script>
+/* ============================================================
+   Background music ("Get Up, Stand Up", official Bob Marley channel on YouTube)
+   - YouTube's player code loads only after the visitor scrolls, taps or types,
+     so it never slows the first load.
+   - The visitor's first tap starts the song, except taps on phone or email links,
+     the firm's own video, or the music button itself.
+   - The pill plays and mutes; the song loops from START_AT.
+   ============================================================ */
+(function bgmMusic() {
+  const TRACKS   = ['IhQEBAl3Gpk'];  // official upload; add more video IDs to use as fallbacks
+  const START_AT = 8;               // seconds into the song (the chorus)
+  const VOLUME   = 35;              // background volume, 0-100
+
+  const wrap  = document.getElementById('bgmWrap');
+  const btn   = document.getElementById('bgmToggle');
+  const label = document.getElementById('bgmLabel');
+  if (!wrap || !btn || !label) return;
+
+  let trackIndex = 0, player = null, ready = false, playing = false;
+  let userMuted = false, wantPlay = false, apiRequested = false;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+
+  function updateUI(on) {
+    playing = on;
+    btn.setAttribute('aria-pressed', String(on));
+    label.textContent = on ? 'Get Up, Stand Up \u00b7 Mute' : 'Sound: Tap to Play';
+    wrap.classList.toggle('is-playing', on);
+    if (!on && userMuted) wrap.classList.remove('is-open');
+  }
+
+  function loadApi() {
+    if (apiRequested) return;
+    apiRequested = true;
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () {
+      if (typeof prev === 'function') { try { prev(); } catch (e) {} }
+      createPlayer();
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.async = true;
+    document.head.appendChild(tag);
+  }
+
+  function createPlayer() {
+    player = new YT.Player('bgmPlayer', {
+      host: 'https://www.youtube-nocookie.com',
+      height: '200', width: '220',
+      videoId: TRACKS[trackIndex],
+      playerVars: { start: START_AT, autoplay: 0, controls: 1, playsinline: 1, rel: 0 },
+      events: {
+        onReady: () => {
+          ready = true;
+          player.setVolume(VOLUME);
+          if (wantPlay && !userMuted) play();
+        },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING) updateUI(true);
+          else if (e.data === YT.PlayerState.PAUSED) updateUI(false);
+          else if (e.data === YT.PlayerState.ENDED) { player.seekTo(START_AT, true); player.playVideo(); }
+        },
+        onError: () => {
+          // embedding refused or video removed: try the next ID, otherwise hide the control
+          if (trackIndex < TRACKS.length - 1) {
+            trackIndex++;
+            player.loadVideoById({ videoId: TRACKS[trackIndex], startSeconds: START_AT });
+          } else {
+            updateUI(false);
+            wrap.hidden = true;
+          }
+        }
+      }
+    });
+  }
+
+  function play() {
+    if (!ready) { wantPlay = true; loadApi(); return; }
+    try {
+      player.unMute();
+      player.setVolume(VOLUME);
+      if (player.getCurrentTime() < START_AT) player.seekTo(START_AT, true);
+      player.playVideo();
+    } catch (err) { /* the browser held it back; the pill still works */ }
+  }
+
+  function stop() {
+    userMuted = true;
+    wantPlay = false;
+    if (ready) player.pauseVideo();
+    updateUI(false);
+  }
+
+  // load YouTube's player code once the visitor starts using the page
+  const warm = () => {
+    if (!saveData) loadApi();
+    window.removeEventListener('scroll', warm);
+    window.removeEventListener('touchstart', warm);
+  };
+  window.addEventListener('scroll', warm, { passive: true });
+  window.addEventListener('touchstart', warm, { passive: true });
+
+  // the first tap or key press starts the song
+  function onFirstInteraction(e) {
+    if (e.target.closest && e.target.closest('.yt-facade, #bgmWrap, a[href^="tel:"], a[href^="mailto:"]')) return;
+    window.removeEventListener('pointerdown', onFirstInteraction, true);
+    window.removeEventListener('keydown', onFirstInteraction, true);
+    if (saveData || userMuted) return;
+    play();
+  }
+  window.addEventListener('pointerdown', onFirstInteraction, true);
+  window.addEventListener('keydown', onFirstInteraction, true);
+
+  // the pill: play or mute. Opening the mini player also lets iPhone visitors tap YouTube's own play button.
+  btn.addEventListener('click', () => {
+    if (playing) { stop(); return; }
+    userMuted = false;
+    wrap.classList.add('is-open');
+    play();
+  });
+
+  // hidden while the phone menu is open
+  const menu = document.getElementById('mobileMenu');
+  if (menu) new MutationObserver(() => wrap.classList.toggle('menu-open', !menu.hidden)).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+
+  // the firm's own video stops the song
+  document.querySelectorAll('.yt-play').forEach(b => b.addEventListener('click', () => { if (playing || wantPlay) stop(); }));
+})();
 </script>
 </body>
 </html>
