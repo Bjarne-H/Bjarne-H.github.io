@@ -279,6 +279,27 @@
   @keyframes bgmPulse { 50% { opacity: .45; } }
   @media (prefers-reduced-motion: reduce) { .bgm-btn[aria-pressed="true"] .bgm-dot { animation: none; } #bgmFrameBox { transition: none; } }
   .fb-row[hidden] { display: none; }
+  /* Cookie choice */
+  #ckBar { position: fixed; z-index: 66; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); padding: 18px 18px 16px; background: #0B1D3A; color: #F7F8FA; border: 1px solid rgba(247,248,250,.22); border-top: 3px solid #B31B2C; box-shadow: 0 24px 50px -12px rgba(0,0,0,.65); }
+  #ckBar[hidden] { display: none; }
+  #ckBar h2 { margin: 0; font: 600 1.4rem/1.15 'Cormorant Garamond', Georgia, serif; color: #F7F8FA; outline: none; }
+  #ckBar p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: rgba(247,248,250,.88); }
+  #ckBar p a { text-decoration: underline; text-underline-offset: 3px; color: #F7F8FA; }
+  .ck-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .ck-btn { min-height: 46px; border: 1px solid #F7F8FA; background: #F7F8FA; color: #0B1D3A; font: 700 14.5px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+  .ck-btn:hover { background: #B31B2C; border-color: #B31B2C; color: #fff; }
+  .ck-btn:focus-visible { outline: 2px solid #E9737C; outline-offset: 3px; }
+  html.ck-open #bgmWrap { display: none; }
+  @media (min-width: 768px) { #ckBar { left: auto; right: 24px; bottom: 24px; width: 420px; padding: 22px 22px 20px; } }
+  @media (min-width: 1024px) {
+    #ckBar { left: 0; right: 0; bottom: 0; width: auto; display: flex; align-items: center; justify-content: center; gap: 28px; padding: 9px 32px; border-width: 3px 0 0; }
+    #ckBar[hidden] { display: none; }
+    #ckBar h2 { flex: none; }
+    #ckBar p { margin: 0; max-width: 76ch; font-size: 13.5px; line-height: 1.45; }
+    .ck-row { flex: none; margin: 0; grid-template-columns: 124px 124px; }
+    .ck-btn { min-height: 44px; }
+  }
+  @media print { #ckBar { display: none; } }
   .fb-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; transition: color .25s; }
   .fb-link:hover { color: #E9737C; }
 
@@ -3423,9 +3444,9 @@ video {
             <button type="button" class="pill" data-area="Trade, Transportation &amp; Maritime">Trade and Transportation</button>
             <button type="button" class="pill" data-area="Business">Business</button>
             <button type="button" class="pill" data-area="Employment">Employment</button>
-            <button type="button" class="pill" data-area="Criminal Law">Criminal</button>
             <button type="button" class="pill" data-area="Family &amp; Trusts">Family &amp; Trusts</button>
             <button type="button" class="pill" data-area="Cyber &amp; Digital Law">Cyber and Digital</button>
+            <button type="button" class="pill" data-area="Criminal Law">Criminal</button>
             <button type="button" class="pill" data-area="Other" style="grid-column:1/-1">Other</button>
           </div>
         </div>
@@ -3483,7 +3504,7 @@ video {
         </div>
         <div class="yt-facade wel-b wel-video" data-yt="c6YxWUqdQ-E">
           <button type="button" class="yt-play" aria-label="Play video: Stand Up For Your Rights">
-            <img decoding="async" src="https://i.ytimg.com/vi/c6YxWUqdQ-E/hqdefault.jpg" alt="" loading="lazy">
+            <img decoding="async" src="data:image/webp;base64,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" alt="" width="480" height="360">
             <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </button>
           <p class="mt-3 text-[13px] text-mute"><b class="text-navy">&ldquo;Stand Up For Your Rights&rdquo;</b> &middot; O&rsquo;Reilly Law Associates on YouTube</p>
@@ -4133,7 +4154,7 @@ video {
           </div>
           <label class="fld fld-lt"><span>Type of matter</span>
             <select name="matter">
-              <option>Personal injury or wrongful death</option><option>Real estate &amp; partition</option><option>Business &amp; contracts</option><option>Employment &amp; labor</option><option>Trade, transportation &amp; maritime</option><option>Cyber &amp; digital law</option><option>Civil litigation</option><option>Criminal law</option><option>Family, trusts &amp; estates</option><option>Something else</option>
+              <option>Personal injury or wrongful death</option><option>Real estate &amp; partition</option><option>Business &amp; contracts</option><option>Employment &amp; labor</option><option>Trade, transportation &amp; maritime</option><option>Cyber &amp; digital law</option><option>Civil litigation</option><option>Family, trusts &amp; estates</option><option>Criminal law</option><option>Something else</option>
             </select>
           </label>
           <label class="fld fld-lt"><span>Brief summary</span><textarea name="summary" maxlength="4000" placeholder="What happened, and when?"></textarea></label>
@@ -4174,6 +4195,7 @@ video {
         <a href="#pay" class="inline-flex min-h-[40px] items-center hover:text-brass-lt">Pay Online</a>
         <a href="#awards" class="inline-flex min-h-[40px] items-center hover:text-brass-lt">Recognition</a>
         <a href="privacy.html" class="inline-flex min-h-[40px] items-center hover:text-brass-lt" style="text-decoration:underline;text-underline-offset:4px">Privacy Policy</a>
+        <button type="button" id="ckSettings" class="inline-flex min-h-[40px] items-center hover:text-brass-lt" style="text-decoration:underline;text-underline-offset:4px">Cookie Settings</button>
         <span class="soc-row flex items-center" data-social></span>
       </nav>
       <span>1 World Trade Center, Suite 800, Long Beach, CA 90802</span>
@@ -4229,6 +4251,16 @@ video {
   </a>
   <a href="#contact" class="flex min-h-[64px] items-center justify-center border-t border-brass bg-navy text-[15px] font-semibold text-parch">Get in Touch</a>
 </nav>
+
+<!-- Cookie choice: YouTube is not contacted until the visitor accepts -->
+<section id="ckBar" aria-labelledby="ckTitle" hidden>
+  <h2 id="ckTitle" tabindex="-1">Your cookie choice</h2>
+  <p id="ckText">Our music and video players come from YouTube, which uses cookies. If you accept, our music may start to play. <a href="privacy.html">Privacy Policy</a></p>
+  <div class="ck-row">
+    <button type="button" id="ckNo" class="ck-btn">Decline</button>
+    <button type="button" id="ckYes" class="ck-btn">Accept</button>
+  </div>
+</section>
 
 <!-- Background music: play/mute pill + YouTube mini player (opens while the song plays) -->
 <div id="bgmWrap">
@@ -4881,14 +4913,15 @@ later(function practicePages() {
 (function videoFacade() {
   document.querySelectorAll('.yt-facade').forEach(box => {
     const btn = box.querySelector('.yt-play');
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', () => cookieChoice.need(() => {
+      document.dispatchEvent(new Event('firmvideo'));   // stops the song
       const f = document.createElement('iframe');
       f.className = 'yt-frame';
       f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.yt + '?autoplay=1&rel=0';
       f.title = 'Stand Up For Your Rights \u2014 O\u2019Reilly Law Associates';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       btn.replaceWith(f);
-    });
+    }, btn));
   });
 })();
 
@@ -5592,9 +5625,67 @@ if (document.readyState === 'complete') later(); else window.addEventListener('l
 
 <script>
 /* ============================================================
+   Cookie choice
+   - The site sets no cookies itself. YouTube does, so nothing is requested
+     from YouTube until the visitor presses Accept.
+   - The answer is kept in this browser (localStorage), not in a cookie.
+   - "Cookie Settings" in the footer, or a link to #cookie-settings, reopens it.
+   ============================================================ */
+window.cookieChoice = (function () {
+  const KEY = 'cookie-choice';
+  const $ = id => document.getElementById(id);
+  const bar = $('ckBar'), title = $('ckTitle'), root = document.documentElement;
+  let mem = null, onYes = null, opener = null;
+
+  const get = () => { try { return localStorage.getItem(KEY) || mem; } catch (e) { return mem; } };
+  const set = v => { mem = v; try { localStorage.setItem(KEY, v); } catch (e) {} };
+
+  function open(then, from) {
+    onYes = then || null;
+    opener = from || null;
+    bar.hidden = false;
+    root.classList.add('ck-open');
+    if (from) title.focus({ preventScroll: true });
+  }
+  function close() {
+    bar.hidden = true;
+    root.classList.remove('ck-open');
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    onYes = opener = null;
+  }
+
+  $('ckYes').addEventListener('click', () => { const then = onYes; set('yes'); close(); if (then) then(); });
+  $('ckNo').addEventListener('click', () => {
+    const was = get();
+    set('no');
+    close();
+    if (was === 'yes') location.reload();   // take YouTube off the page again
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bar.hidden) close(); });
+  $('ckSettings').addEventListener('click', e => open(null, e.currentTarget));
+
+  const fromLink = () => { if (location.hash === '#cookie-settings') open(null, $('ckSettings')); };
+  window.addEventListener('hashchange', fromLink);
+
+  // out of the way while the phone menu is open
+  const menu = $('mobileMenu');
+  if (menu) new MutationObserver(() => { bar.style.visibility = menu.hidden ? '' : 'hidden'; }).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+
+  return {
+    ok: () => get() === 'yes',
+    asked: () => get() === 'yes' || get() === 'no',
+    // run "then" now if YouTube is allowed; otherwise ask first
+    need: (then, from) => { if (get() === 'yes') then(); else open(then, from); },
+    open, fromLink
+  };
+})();
+</script>
+
+<script>
+/* ============================================================
    Background music ("Get Up, Stand Up", official Bob Marley channel on YouTube)
-   - YouTube's player code loads only after the visitor scrolls, taps or types,
-     so it never slows the first load.
+   - Nothing loads from YouTube until the visitor accepts cookies. After that, the
+     player code loads once they scroll, tap or type, so it never slows the first load.
    - The visitor's first tap starts the song, except taps on phone or email links,
      the firm's own video, or the music button itself.
    - The pill plays and mutes; the song loops from START_AT.
@@ -5622,7 +5713,7 @@ if (document.readyState === 'complete') later(); else window.addEventListener('l
   }
 
   function loadApi() {
-    if (apiRequested) return;
+    if (apiRequested || !cookieChoice.ok()) return;
     apiRequested = true;
     const prev = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = function () {
@@ -5685,6 +5776,7 @@ if (document.readyState === 'complete') later(); else window.addEventListener('l
 
   // load YouTube's player code once the visitor starts using the page
   const warm = () => {
+    if (!cookieChoice.ok()) return;
     if (!saveData) loadApi();
     window.removeEventListener('scroll', warm);
     window.removeEventListener('touchstart', warm);
@@ -5694,7 +5786,8 @@ if (document.readyState === 'complete') later(); else window.addEventListener('l
 
   // the first tap or key press starts the song
   function onFirstInteraction(e) {
-    if (e.target.closest && e.target.closest('.yt-facade, #bgmWrap, a[href^="tel:"], a[href^="mailto:"]')) return;
+    if (!cookieChoice.ok()) return;
+    if (e.target.closest && e.target.closest('.yt-facade, #bgmWrap, #ckBar, #ckSettings, a[href^="tel:"], a[href^="mailto:"]')) return;
     window.removeEventListener('pointerdown', onFirstInteraction, true);
     window.removeEventListener('keydown', onFirstInteraction, true);
     if (saveData || userMuted) return;
@@ -5706,17 +5799,23 @@ if (document.readyState === 'complete') later(); else window.addEventListener('l
   // the pill: play or mute. Opening the mini player also lets iPhone visitors tap YouTube's own play button.
   btn.addEventListener('click', () => {
     if (playing) { stop(); return; }
-    userMuted = false;
-    wrap.classList.add('is-open');
-    play();
+    cookieChoice.need(() => {
+      userMuted = false;
+      wrap.classList.add('is-open');
+      play();
+    }, btn);
   });
+
+  // first visit: ask once. Accepting starts the song, the way a first tap does.
+  if (!cookieChoice.asked()) cookieChoice.open(() => { if (!saveData && !userMuted) play(); });
+  cookieChoice.fromLink();
 
   // hidden while the phone menu is open
   const menu = document.getElementById('mobileMenu');
   if (menu) new MutationObserver(() => wrap.classList.toggle('menu-open', !menu.hidden)).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
 
   // the firm's own video stops the song
-  document.querySelectorAll('.yt-play').forEach(b => b.addEventListener('click', () => { if (playing || wantPlay) stop(); }));
+  document.addEventListener('firmvideo', stop);
 })();
 </script>
 </body>
