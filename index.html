@@ -99,6 +99,11 @@
   .pill:hover { border-color: #B31B2C; background: rgba(179,27,44,.12); transform: translateY(-2px); }
   .pill:hover::after { transform: rotate(45deg) translate(2px,-2px); }
   .fld { display: block; }
+  .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .form-err { padding: 12px 14px; border-left: 3px solid #B31B2C; background: #FDECEE; color: #7A101C; font-size: 14px; line-height: 1.5; }
+  .form-err[hidden] { display: none; }
+  .form-err a { font-weight: 700; text-decoration: underline; white-space: nowrap; }
+  .btn[disabled] { opacity: .7; cursor: progress; }
   .fld > span { display: block; margin-bottom: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
   .fld input, .fld textarea, .fld select { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 0; transition: border-color .2s, box-shadow .2s, background-color .2s; }
   .fld textarea { min-height: 88px; resize: vertical; }
@@ -3425,18 +3430,19 @@ video {
           </div>
         </div>
 
-        <form data-step="2" class="relative space-y-3" hidden>
+        <form data-step="2" class="relative space-y-3" hidden><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="flex items-center justify-between gap-3 border border-brass/45 bg-brass/10 px-3.5 py-2.5 text-[13.5px]">
             <span>Matter: <strong id="qceArea" class="text-brass-lt">&nbsp;</strong></span>
             <button type="button" id="qceBack" class="min-h-[40px] px-1 text-[12.5px] font-semibold text-brass-lt underline underline-offset-4 hover:text-parch">Change</button>
           </div>
           <label class="fld fld-dk"><span>Full name</span><input name="name" type="text" required autocomplete="name" placeholder="Your name"></label>
           <label class="fld fld-dk"><span>Phone</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555"></label>
-          <label class="fld fld-dk"><span>What happened?</span><textarea name="summary" placeholder="A few sentences is enough." style="min-height:72px"></textarea></label>
+          <label class="fld fld-dk"><span>What happened?</span><textarea name="summary" maxlength="4000" placeholder="A few sentences is enough." style="min-height:72px"></textarea></label>
           <button type="submit" class="btn btn-brass w-full">Send Your Case Details
             <svg class="arr h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="text-[11.5px] leading-snug text-parch/65">Submitting this form does not create an attorney-client relationship.</p>
+          <p class="form-err" role="alert" hidden></p>
+          <p class="text-[11.5px] leading-snug text-parch/65">Submitting this form does not create an attorney-client relationship. Please do not include confidential information.</p>
         </form>
 
         <div data-step="3" class="relative" hidden>
@@ -4117,7 +4123,7 @@ video {
 
       <!-- Intake form -->
       <div class="border-t-[3px] border-brass bg-parch p-7 text-navy md:p-10">
-        <form id="ctForm" class="space-y-4">
+        <form id="ctForm" class="space-y-4"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <h3 class="font-serif text-[2rem] font-semibold leading-[1.08]">Tell Us About Your Case</h3>
           <p class="pb-2 text-[14px] text-mute">Share the basics. A member of our team will follow up, usually within one business day. If your matter is outside our practice, we can refer you to an associated law practice that may be able to help.</p>
           <label class="fld fld-lt"><span>Full name</span><input name="name" type="text" required autocomplete="name" placeholder="Your name"></label>
@@ -4130,7 +4136,7 @@ video {
               <option>Personal injury or wrongful death</option><option>Real estate &amp; partition</option><option>Business &amp; contracts</option><option>Employment &amp; labor</option><option>Trade, transportation &amp; maritime</option><option>Cyber &amp; digital law</option><option>Civil litigation</option><option>Criminal law</option><option>Family, trusts &amp; estates</option><option>Something else</option>
             </select>
           </label>
-          <label class="fld fld-lt"><span>Brief summary</span><textarea name="summary" placeholder="What happened, and when?"></textarea></label>
+          <label class="fld fld-lt"><span>Brief summary</span><textarea name="summary" maxlength="4000" placeholder="What happened, and when?"></textarea></label>
           <label class="flex items-start gap-3 text-[13px] leading-snug text-mute">
             <input type="checkbox" required class="mt-0.5 h-5 w-5 flex-none accent-[#0B1D3A]">
             <span>I understand that submitting this form does not create an attorney-client relationship, and I will not send confidential information until the firm agrees to represent me.</span>
@@ -4138,6 +4144,7 @@ video {
           <button type="submit" class="btn btn-brass w-full">Send Your Case Details
             <svg class="arr h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
+          <p class="form-err" role="alert" hidden></p>
         </form>
         <div id="ctDone" class="py-6" hidden aria-live="polite">
           <span class="grid h-12 w-12 place-items-center border border-brass-ink text-brass-ink"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
@@ -4942,9 +4949,66 @@ const STRIPE_LINKS = {
 })();
 
 /* ============================================================
-   Forms (front-end only: connect to your form handler or CRM)
+   Forms: both send to the firm by email through FormSubmit (formsubmit.co)
+   - To change who gets the leads, edit LEAD_TO (main inbox) and LEAD_CC (copies).
+   - A new main inbox must click the "Activate Form" email once before leads arrive.
+     That email also gives a private code you can put in LEAD_ID so the main
+     address is not used in the request at all.
+   - The visitor sees "received" only after the service confirms it took the message.
    ============================================================ */
+const LEAD_DOMAIN = 'oreillylawassociates.com';
+const LEAD_TO = 'bthagen';
+const LEAD_CC = ['attorney', 'assistant'];
+const LEAD_ID = '';
 (function forms() {
+  const at = u => u + String.fromCharCode(64) + LEAD_DOMAIN;
+  const clean = v => String(v || '').replace(/\s+/g, ' ').trim();
+  async function sendLead(form, source, matter) {
+    const f = new FormData(form), get = k => clean(f.get(k));
+    const name = get('name'), email = get('email');
+    const data = {
+      _subject: 'New website lead: ' + matter + ' - ' + name,
+      _cc: LEAD_CC.map(at).join(','),
+      _template: 'table',
+      _honey: f.get('_honey') || '',
+      'Name': name,
+      'Phone': get('phone'),
+      'Email': email || 'Not asked on this form',
+      'Type of matter': matter,
+      'Summary': String(f.get('summary') || '').trim() || '(left blank)',
+      'Sent from': source,
+      'Received': new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles', dateStyle: 'full', timeStyle: 'short' }) + ' (Pacific)'
+    };
+    if (email) data._replyto = email;
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + (LEAD_ID || at(LEAD_TO)), {
+        method: 'POST', signal: stop.signal,
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'Form service answered ' + res.status);
+    } finally { clearTimeout(timer); }
+  }
+  // shared behaviour: busy button, clear error, nothing typed is lost if sending fails
+  function wire(form, source, matterOf, done) {
+    const btn = form.querySelector('[type="submit"]'), err = form.querySelector('.form-err'), label = btn.firstChild, idle = label.textContent;
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      err.hidden = true; btn.disabled = true; label.textContent = 'Sending\u2026 ';
+      try { await sendLead(form, source, matterOf()); form.reset(); done(); }
+      catch (x) {
+        console.warn('Lead form:', x.message);
+        err.innerHTML = 'Sorry, your message did not go through. Please try again, or call <a href="tel:+15624337363">(562) 433-7363</a>.';
+        err.hidden = false;
+        err.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+      finally { btn.disabled = false; label.textContent = idle; }
+    });
+  }
+
   const qce = document.getElementById('qce');
   const panes = qce.querySelectorAll('[data-step]');
   const stepLbl = document.getElementById('qceStep');
@@ -4962,11 +5026,10 @@ const STRIPE_LINKS = {
   qce.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => { areaOut.textContent = b.dataset.area; go(2); }));
   document.getElementById('qceBack').addEventListener('click', () => go(1));
   document.getElementById('qceReset').addEventListener('click', () => { qce.querySelector('form').reset(); go(1); });
-  qce.querySelector('form').addEventListener('submit', e => { e.preventDefault(); go(3); });
+  wire(qce.querySelector('form'), 'Case assessment box (top of page)', () => areaOut.textContent.trim(), () => go(3));
 
   const ct = document.getElementById('ctForm');
-  ct.addEventListener('submit', e => {
-    e.preventDefault();
+  wire(ct, 'Contact Us form', () => ct.matter.value, () => {
     ct.hidden = true;
     const done = document.getElementById('ctDone');
     done.hidden = false;
