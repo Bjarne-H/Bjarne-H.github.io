@@ -384,6 +384,18 @@
   #spotDots button[aria-current="true"]::before { background: #E9737C; transform: scale(1.25); }
   .spot-bar { flex: 1; min-width: 80px; height: 2px; background: rgba(247,248,250,.15); }
   .spot-bar span { display: block; height: 100%; width: 100%; background: #B31B2C; transform-origin: left; transform: scaleX(0); }
+  .fr-grid { display: grid; gap: 16px; margin-top: 20px; }
+  @media (min-width: 768px) { .fr-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+  .fr-card { display: flex; flex-direction: column; height: 100%; padding: 26px 26px 20px; background: #fff; color: #0B1D3A; border-top: 3px solid #B31B2C; }
+  @media (min-width: 1024px) { .fr-card { padding: 32px 36px 24px; } }
+  .fr-stars { display: flex; gap: 3px; color: #E0A526; }
+  .fr-stars svg { width: 18px; height: 18px; }
+  .fr-card blockquote { margin: 14px 0 20px; font: 500 clamp(1.3rem, 1.7vw, 1.5rem)/1.34 'Cormorant Garamond', Georgia, serif; }
+  @media (min-width: 768px) { .fr-short blockquote { font-size: clamp(1.7rem, 2.5vw, 2.2rem); line-height: 1.22; } }
+  .fr-card figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(11,29,58,.14); font-size: 13px; color: #475569; }
+  .fr-card figcaption b { font-size: 16px; color: #0B1D3A; }
+  .fr-more { min-height: 44px; margin-top: 4px; font: 700 13.5px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; color: #9B1C28; text-decoration: underline; text-underline-offset: 4px; }
+  .fr-more:focus-visible { outline: 2px solid #B31B2C; outline-offset: 2px; }
   .rw-filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .rw-filters button { min-height: 42px; padding: 0 16px; border: 1px solid rgba(247,248,250,.32); border-radius: 999px; font-size: 13px; font-weight: 600; color: #F7F8FA; transition: background-color .25s, color .25s, border-color .25s; }
   .rw-filters button:hover { border-color: #E9737C; }
@@ -490,6 +502,15 @@
   @media (min-width: 768px) { .badge-grid > li { width: calc(25% - 14px); } }
   .badge { display: grid; place-items: center; height: 100%; min-height: 190px; padding: 14px; background: #fff; border: 1px solid rgba(11,29,58,.14); box-shadow: 0 24px 40px -34px rgba(11,29,58,.6); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .badge:hover { transform: translateY(-4px); }
+  .aw-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (min-width: 768px) { .aw-cards { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+  @media (min-width: 1180px) { .aw-cards { grid-template-columns: repeat(6, 1fr); gap: 16px; } }
+  .aw-cert { display: grid; background: #fff; border: 1px solid rgba(11,29,58,.14); border-bottom: 4px solid #B31B2C; }
+  .aw-cert img { display: block; width: 100%; height: auto; }
+  .aw-cert figcaption { align-self: center; padding: 24px 22px 28px; }
+  .aw-cert h3 { margin: 10px 0 0; font: 600 clamp(1.7rem, 3vw, 2.4rem)/1.08 'Cormorant Garamond', Georgia, serif; color: #0B1D3A; }
+  .aw-cert figcaption p:last-child { margin: 12px 0 0; max-width: 52ch; font-size: 15px; line-height: 1.65; color: #475569; }
+  @media (min-width: 768px) { .aw-cert { grid-template-columns: minmax(0, 440px) 1fr; } .aw-cert figcaption { padding: 32px 48px; } }
   .badge img { max-height: 220px; width: auto; max-width: 100%; height: auto; object-fit: contain; }
 
   /* ---------- Helpful information on a light background ---------- */
@@ -3570,6 +3591,28 @@ video {
         </div>
       </div>
     </div>
+    <ul id="featReviews" class="fr-grid" aria-label="Reviews chosen by the firm">
+      <li><figure class="fr-card">
+        <div class="fr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <blockquote><p data-short>&ldquo;Mr O&rsquo;Reilly is exceptional. He is a rare gem. He has absolute empathy for those he represents and a strong conviction for justice to be served.&hellip; Ed returned my call outside of business hours to determine if immediate action was required to protect my son and I. When I got off the phone with him I felt like a huge weight had been lifted from my shoulders.&rdquo;</p><p data-full hidden>&ldquo;Mr O&rsquo;Reilly is exceptional. He is a rare gem. He has absolute empathy for those he represents and a strong conviction for justice to be served. I contacted Ed after being told by serveral professionals that my rights were being violated and that I should engage a lawyer. As if I wasn&rsquo;t overwhelmed and depressed enough about the awful situation my child and I were in! Taking the advice onboard, I contacted Ed&rsquo;s office. Ed returned my call outside of business hours to determine if immediate action was required to protect my son and I. When I got off the phone with him I felt like a huge weight had been lifted from my shoulders. He explained my rights, options, and next steps. He is an expert and a great person to the core. I&rsquo;m very grateful for having Ed to represent us.&rdquo;</p><button type="button" class="fr-more" aria-expanded="false">Read full review</button></blockquote>
+        <figcaption><b>Kimberly McCabe</b><span>Google review</span></figcaption>
+      </figure></li>
+      <li><figure class="fr-card">
+        <div class="fr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <blockquote><p data-short>&ldquo;Mr. O&rsquo;Reilly listened to my situation patiently and with concern and gave me immediate guidance, although we had not yet discussed a retainer.&hellip; Ed is professional, kind, and personable. There is a special place in his heart for veterans and he understands our unique needs, which added to my level of trust in him.&rdquo;</p><p data-full hidden>&ldquo;Mr. O&rsquo;Reilly listened to my situation patiently and with concern and gave me immediate guidance, although we had not yet discussed a retainer. Unlike some attorneys I have dealt with, he was prompt to return my calls and respond to my emails. Ed is professional, kind, and personable. There is a special place in his heart for veterans and he understands our unique needs, which added to my level of trust in him. I&rsquo;m glad that I found my way to Mr. O&rsquo;Reilly. He was my &ldquo;BFF&rdquo; during the weeks we worked together.&rdquo;</p><button type="button" class="fr-more" aria-expanded="false">Read full review</button></blockquote>
+        <figcaption><b>Stephanie Redd</b><span>Google review</span></figcaption>
+      </figure></li>
+      <li><figure class="fr-card fr-short">
+        <div class="fr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <blockquote><p data-short>&ldquo;Highly recommended for his professionalism and knowledge when it comes to real estate.&rdquo;</p></blockquote>
+        <figcaption><b>Diego Estrada</b><span>Google review</span></figcaption>
+      </figure></li>
+      <li><figure class="fr-card">
+        <div class="fr-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <blockquote><p data-short>&ldquo;From the moment I reached out to Ed he displayed professionalism and promptly addressed my legal concerns. Throughout the process he communicated clearly, explaining complex legal matters in a way that I could understand. I left reassured and supported by his guidance every step of the way. Ed demonstrated genuine empathy and understanding toward my situation. Highly recommend!! Thank you, Ed.&rdquo;</p></blockquote>
+        <figcaption><b>Sydney F.</b><span>Google review</span></figcaption>
+      </figure></li>
+    </ul>
   </div>
 
   <div class="mt-16 space-y-6" role="list" aria-label="Client reviews from Google">
@@ -3619,8 +3662,8 @@ video {
       <p class="text-[15px] leading-relaxed text-mute">Independent rankings, client reviews and community ties earned over twenty years of practice in Long Beach.</p>
     </div>
     <div class="draw-x mt-12 h-px bg-brass/60"></div>
-    <ul class="badge-grid mt-10"><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/29bef3083c8139cccba2b4e56ed1ae64.webp" width="370" height="300" alt="Elite Litigators: Best Employment Law Attorneys in California" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/092861ef823867826f973896e3f2d44b.webp" width="417" height="310" alt="Expertise.com: Best Real Estate Attorneys in Long Beach, 2022" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/78dc136c9da196f33c385ca708f82e90.webp" width="417" height="239" alt="6 Best Personal Injury Lawyers, Long Beach, CA (2025 Picks)" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/9225e3dd7865728ab834920f969ff2f0.webp" width="400" height="268" alt="Best Consumer Protection Lawyers in Huntington Beach, CA" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/0633a842bec8dbdfc827a3dd258f893d.webp" width="418" height="300" alt="Best Litigation Lawyers, Long Beach, CA, 2025" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/6470628c7622c83fd7022314071e0c26.webp" width="258" height="300" alt="Legal 100, 2025 Awards: Edward J O’Reilly Law Office, Best Attorney of the Year 2024, Long Beach" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/40e84adbe39e9f73791ac6439fbdfff1.webp" width="239" height="300" alt="Kev’s Best: Long Beach’s Best Property Attorneys" loading="lazy"></figure></li></ul>
-    <ul class="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-5">
+    <ul class="badge-grid mt-10"><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/award-quality-business-2024.webp" width="520" height="520" alt="Quality Business Awards: 2024 Winner, quality rating over 95%" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/award-best-rated-2024.webp" width="453" height="530" alt="Quality Business Awards: #1 Best Rated 2024, Law Office of Edward J. O&rsquo;Reilly, Long Beach" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/award-legal-100-2025.webp" width="712" height="714" alt="Lawyer International Legal 100, 2025 Awards: Edward J O&rsquo;Reilly Law Office, Best Attorney of the Year 2024, Long Beach" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/092861ef823867826f973896e3f2d44b.webp" width="417" height="310" alt="Expertise.com: Best Real Estate Attorneys in Long Beach, 2022" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/award-elite-employment.webp" width="686" height="500" alt="Elite Litigators: Best Employment Law Attorneys in California" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/award-elite-profile.webp" width="615" height="728" alt="Elite Litigators profile: Edward J O&rsquo;Reilly Law Office, rated Exceptional, 5 stars" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/award-three-best-rated.webp" width="452" height="247" alt="ThreeBestRated: 3 Best Real Estate Lawyers in Long Beach, CA" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/0633a842bec8dbdfc827a3dd258f893d.webp" width="418" height="300" alt="Best Litigation Lawyers, Long Beach, CA, 2025" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/78dc136c9da196f33c385ca708f82e90.webp" width="417" height="239" alt="6 Best Personal Injury Lawyers, Long Beach, CA (2025 Picks)" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/award-personal-injury-2023.webp" width="442" height="437" alt="6 Best Personal Injury Lawyers in Long Beach, CA (2023 Picks): Edward J O&rsquo;Reilly Law Office" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/40e84adbe39e9f73791ac6439fbdfff1.webp" width="239" height="300" alt="Kev’s Best: Long Beach’s Best Property Attorneys" loading="lazy"></figure></li><li class="reveal-aw"><figure class="badge"><img decoding="async" src="images/9225e3dd7865728ab834920f969ff2f0.webp" width="400" height="268" alt="Best Consumer Protection Lawyers in Huntington Beach, CA" loading="lazy"></figure></li></ul>
+    <ul class="aw-cards mt-8">
       <li class="reveal-aw"><a class="award" style="--c:#B31B2C" href="https://www.expertise.com/legal/litigation-lawyers/california/long-beach" target="_blank" rel="noopener">
         <span class="wreath"><svg aria-hidden="true"><use href="#laurel"/></svg><b>2026</b></span>
         <span class="aw-src">Expertise.com</span>
@@ -3645,13 +3688,26 @@ video {
         <h3 class="aw-title">Five-Star Client Reviews</h3>
         <span class="aw-sub">From clients in Long Beach &amp; beyond</span><span class="aw-more">View listing <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
       </a></li>
-      <li class="reveal-aw col-span-2 lg:col-span-1"><div class="award" style="--c:#15803D">
+      <li class="reveal-aw"><a class="award" style="--c:#C2790A" href="https://www.qualitybusinessawards.com/2024/the-best-Business-Law-in-Long-Beach/law-office-of-edward-j-oreilly/" target="_blank" rel="noopener">
+        <span class="wreath"><svg aria-hidden="true"><use href="#laurel"/></svg><b>2024</b></span>
+        <span class="aw-src">Quality Business Awards</span>
+        <h3 class="aw-title">Best Business Law</h3>
+        <span class="aw-sub">Long Beach, CA &middot; 2024</span><span class="aw-more">View listing <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a></li>
+      <li class="reveal-aw"><div class="award" style="--c:#15803D">
         <span class="wreath"><svg aria-hidden="true"><use href="#laurel"/></svg><b>&#9752;</b></span>
         <span class="aw-src">Los Angeles Police</span>
-        <h3 class="aw-title">Emerald Society Member</h3>
-        <span class="aw-sub">Proud member</span>
+        <h3 class="aw-title">Emerald Society Lifetime Member</h3>
       </div></li>
     </ul>
+    <figure class="aw-cert reveal-aw mt-8">
+      <img decoding="async" src="images/marine-corps-league-2023.webp" width="507" height="407" alt="Marine Corps League certificate awarded to the Law Office of Edward J. O&rsquo;Reilly on March 17, 2023, signed by Vinnie Howard, Past Commandant" loading="lazy">
+      <figcaption>
+        <p class="eyebrow text-brass-ink">Marine Corps League</p>
+        <h3>Thanked for supporting America&rsquo;s veterans.</h3>
+        <p>Awarded March 17, 2023 to the Law Office of Edward J. O&rsquo;Reilly and its staff by Vinnie Howard, Past Commandant, Brevard County Detachment 513, Department of Florida.</p>
+      </figcaption>
+    </figure>
     <p class="mt-8 max-w-[880px] text-[12px] leading-relaxed text-mute">Rankings and ratings are issued by the independent third parties named above under their own selection criteria; see each source for its methodology. Recognition does not constitute a guarantee, warranty, or prediction regarding the outcome of your legal matter.</p>
   </div>
 </section>
@@ -3807,7 +3863,7 @@ video {
             <li><span class="font-semibold text-navy">J.D.</span> &middot; Pacific Coast University School of Law</li>
             <li><span class="font-semibold text-navy">Education</span> &middot; Manhattan College; SUNY Albany</li>
             <li><span class="font-semibold text-navy">Background</span> &middot; Public service in New York; international shipping (APL, OOCL)</li>
-            <li><span class="font-semibold text-navy">Member</span> &middot; Los Angeles Police Emerald Society</li>
+            <li><span class="font-semibold text-navy">Lifetime Member</span> &middot; Los Angeles Police Emerald Society</li>
           </ul>
           <blockquote class="mt-6 border-l-[3px] border-brass pl-4 font-serif text-[1.3rem] italic leading-[1.35] text-navy">&ldquo;Often, we can negotiate early settlements to avoid costly litigation &mdash; but when a fight is necessary, we bring relentless courtroom preparation.&rdquo;</blockquote>
           <a href="tel:+15624337363" class="pa-link mt-6 inline-flex min-h-[44px] items-center gap-2.5 border-b border-brass text-[13.5px] font-semibold text-navy hover:text-brass-ink">Call the Office <svg class="arr h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -4707,6 +4763,14 @@ later(function reviewsFeature() {
   spot.addEventListener('mouseenter', pause); spot.addEventListener('focusin', pause);
   spot.addEventListener('mouseleave', restart); spot.addEventListener('focusout', restart);
   paint(); restart();
+
+  // --- Featured reviews: open the full text
+  document.querySelectorAll('.fr-more').forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true', box = b.parentElement;
+    box.querySelector('[data-short]').hidden = open; box.querySelector('[data-full]').hidden = !open;
+    b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Show less' : 'Read full review';
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }));
 
   // --- Review wall
   const wall = document.getElementById('revWall');
