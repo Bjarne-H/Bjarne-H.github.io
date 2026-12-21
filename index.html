@@ -562,13 +562,17 @@
   .wel-main > .wel-b + .wel-b { margin-top: 40px; }
   .wel-main > .wel-call + .wel-text { margin-top: 30px; }
   .wel-side > .wel-b + .wel-b { margin-top: 40px; }
+  .wel-side > .wel-b + .wel-team { margin-top: 20px; }
+  .wel-team img { display: block; width: 100%; height: auto; }
+  @media (min-width: 1024px) { .wel-main { display: flex; flex-direction: column; justify-content: space-between; } .wel-main .wel-mini { aspect-ratio: 2 / 3; } }
   @media (max-width: 1023px) {
     /* one column: portrait and practice areas come straight after the introduction */
     .wel-grid { gap: 40px; }
     .wel-col { display: contents; }
     .wel-grid .wel-b { margin-top: 0 !important; }
-    .wel-call { order: 1; } .wel-text { order: 2; } .wel-head { order: 3; } .wel-areas { order: 4; } .wel-video { order: 5; } .wel-strip { order: 6; } .wel-fb { order: 7; }
-    .wel-head { max-width: 420px; width: 100%; margin-inline: auto; }
+    .wel-call { order: 1; } .wel-text { order: 2; } .wel-head { order: 3; } .wel-team { order: 3; } .wel-areas { order: 4; } .wel-video { order: 5; } .wel-strip { order: 6; } .wel-fb { order: 7; }
+    .wel-head, .wel-team { max-width: 420px; width: 100%; margin-inline: auto; }
+    .wel-grid .wel-team { margin-top: -20px !important; }
   }
 
   /* ---------- Attorneys: certificate ---------- */
@@ -3546,6 +3550,10 @@ video {
           <div class="headshot-img"><img decoding="async" src="images/edward-portrait-2026.webp" srcset="images/edward-portrait-2026-800.webp 800w, images/edward-portrait-2026.webp 1200w" sizes="(min-width: 1024px) 468px, calc(100vw - 40px)" alt="Edward J. O&rsquo;Reilly at the office, One World Trade Center, Long Beach" loading="lazy" width="1200" height="1500" style="object-position:50% 6%"></div>
           <figcaption class="px-5 py-4 text-center"><b class="block font-serif text-[1.55rem] leading-tight text-navy">Edward J. O&rsquo;Reilly</b><span class="eyebrow mt-1 block text-[10.5px] text-brass-ink">Lead Principal Attorney</span></figcaption>
         </figure>
+        <figure class="headshot wel-b wel-team reveal">
+          <img decoding="async" src="images/team-conference-room.webp" alt="Edward J. O&rsquo;Reilly meeting with two members of his team in the office conference room" width="832" height="534" loading="lazy">
+          <figcaption class="px-5 py-3 text-center text-[13.5px] text-mute">Edward J. O&rsquo;Reilly and members of his team</figcaption>
+        </figure>
         <div class="wel-b wel-areas">
           <h3 class="text-center font-oswald text-[1.7rem] font-semibold uppercase tracking-[.03em] text-brass-ink">Practice Areas</h3>
           <p class="mt-2 text-center text-[12.5px] text-mute"><span class="hidden lg:inline">Hover for a summary &middot; click for the full page</span><span class="lg:hidden">Tap any area for the full page</span></p>
@@ -4044,7 +4052,6 @@ video {
       <div class="reveal">
         <h3 class="eyebrow border-b border-brass/60 pb-4 text-brass-ink">Public Records &amp; Business</h3>
         <ul>
-          <li><a class="res-link" href="https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch" target="_blank" rel="noopener"><span><span class="font-medium">State Bar of California Attorney Search</span><small>Look up any California attorney</small></span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a class="res-link" href="https://bizfileonline.sos.ca.gov/search/business" target="_blank" rel="noopener"><span><span class="font-medium">California Secretary of State Business Search</span><small>Corporations, LLCs and filings</small></span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a class="res-link" href="https://www.lavote.gov/" target="_blank" rel="noopener"><span><span class="font-medium">L.A. County Registrar-Recorder/County Clerk</span><small>Recorded property documents and vital records</small></span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a class="res-link" href="https://portal.assessor.lacounty.gov/" target="_blank" rel="noopener"><span><span class="font-medium">L.A. County Assessor Property Search</span><small>Parcel and assessment information</small></span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
